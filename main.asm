@@ -69,12 +69,21 @@ NoKey:
 	; update the world state
 	call UpdateWorld
 
-	; exit the loop if the player has no lives left
-	cmp lives, 0
-	je QuitGame
+	    ; exit the loop if the player has no lives left
+    cmp lives, 0
+    je QuitGame
 
-	; render the current frame
-	call RenderFrame
+    ; Check level completion and advance if necessary
+    call CheckLevelComplete
+    cmp gameState, STATE_WIN
+    jne DrawFrame
+    call AdvanceLevel
+    cmp gameState, STATE_WIN
+    je QuitGame
+
+DrawFrame:
+    ; render the current frame
+    call RenderFrame
 	
 	; delay to control the game speed
 	mov eax, 50
