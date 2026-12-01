@@ -138,9 +138,27 @@ DrawMenuLoop:
 
 ; show the how-to-play screen
 ShowInstructions:
+	call Clrscr
+
+	; show the how to play text in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET howToPlay
+	call WriteString
+
+	; reset the color and wait for the user input to return back to the main menu
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+	call ReadChar
+	jmp DrawMenuLoop
 
 ; start selected
 StartSelected:
+	; chime that plays when you start the game
+	INVOKE Beep, 784, 120
+	mov gameState, STATE_PLAY
+
+	ret
 
 ; exit selected
 ExitSelected:
