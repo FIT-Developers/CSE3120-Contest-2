@@ -85,9 +85,14 @@ DrawFrame:
     ; render the current frame
     call RenderFrame
 	
-	; delay to control the game speed
-	mov eax, 50
-	call Delay
+	; Increase game speed as the level increases
+    mov eax, currentLevel
+    dec eax
+    imul eax, 10
+    mov ebx, 50
+    sub ebx, eax
+    mov eax, ebx
+    call Delay
 
 	; loop back to the game loop
 	jmp GameLoop
