@@ -87,6 +87,25 @@ PlayStartupChime:
 
 ; loop to draw the menu
 DrawMenuLoop:
+	call Clrscr
+
+	; draw the ascii title banner in lightCyan
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET titleBanner
+	call WriteString
+
+	; draw the menu options in yellow
+	mov eax, yellow + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET menuOptions
+	call WriteString
+
+	; reset the text color and wait for user input
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+	call ReadChar
+
 
 ; show the how-to-play screen
 ShowInstructions:
