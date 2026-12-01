@@ -20,8 +20,8 @@ INCLUDE game.inc
 
 	isJumping     BYTE 0
 
-	obstacleCol   SDWORD 0
-	coinCol       SDWORD 0
+	obstacleCol   SDWORD SCREEN_WIDTH
+	coinCol       SDWORD SCREEN_WIDTH - 15
 	levelProgress DWORD 0
 
 
@@ -61,6 +61,9 @@ GameLoop:
 NoKey:
 	; update the heros position with velocity and gravity
 	call UpdatePlayer
+
+	; update the world state
+	call UpdateWorld
 
 	; render the current frame
 	call RenderFrame

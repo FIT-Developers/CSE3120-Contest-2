@@ -80,6 +80,23 @@ RenderFrame PROC
 	mov eax, score
 	call WriteDec
 
+
+	; -- draw obstacles and coins
+
+	; draw ground obstacle at the position (obstacleCol, FLOOR_ROW)
+	mov dl, BYTE PTR obstacleCol
+	mov dh, FLOOR_ROW
+	call Gotoxy
+	mov edx, OFFSET obstacleStr
+	call WriteString
+
+	; draw floating coin at (coinCol, FLOOR_ROW - 3)
+	mov dl, BYTE PTR coinCol
+	mov dh, FLOOR_ROW - 3
+	call Gotoxy
+	mov edx, OFFSET coinString
+	call WriteString
+
 	ret
 RenderFrame ENDP
 END
