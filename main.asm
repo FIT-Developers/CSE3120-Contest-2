@@ -71,9 +71,9 @@ NoKey:
 	; update the world state
 	call UpdateWorld
 
-	    ; exit the loop if the player has no lives left
+    ; Show the game-over screen when lives run out
     cmp lives, 0
-    je QuitGame
+    je GameOver
 
     ; Check level completion and advance if necessary
     call CheckLevelComplete
@@ -99,6 +99,13 @@ DrawFrame:
 	; loop back to the game loop
 	jmp GameLoop
 
+GameOver:
+    mov gameState, STATE_OVER
+    call ShowGameOver
+    call Crlf
+    call Crlf
+    call WaitMsg
+    jmp QuitGame
 
 ; quit the game if the escape key is pressed
 QuitGame:
