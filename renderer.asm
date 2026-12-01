@@ -6,8 +6,13 @@ INCLUDE game.inc
 
 
 .data
-	; -- Ground and player
+	; -- Ground
 	groundString BYTE "======================================================================", 0
+
+	; -- Clearing line to erase previous frame
+	clearLine BYTE "                                                                      ", 0
+
+	; -- Player
 	playerHead   BYTE "  o  ", 0
 	playerTorso  BYTE " /|\ ", 0
 	playerLegs   BYTE " / \ ", 0
@@ -24,8 +29,24 @@ INCLUDE game.inc
 
 ; render the game frame
 RenderFrame PROC
-	; clear the screen
-	call Clrscr
+
+	; -- erase the previous frame by clearing the screen
+	; erase coin row (FLOOR_ROW - 3) and obstacle row (FLOOR_ROW) without Clrscr flicker
+	mov dl, 0
+	mov dh, FLOOR_ROW - 3
+	call Gotoxy
+	mov edx, OFFSET clearLine
+	call WriteString
+
+	mov dl, 0
+	mov dh, FLOOR_ROW
+	call Gotoxy
+	mov edx, OFFSET clearLine
+	call WriteString
+
+	; erase the player's vertical jump column (rows FLOOR_ROW - 8 to FLOOR_ROW)
+	mov ecx, 9
+	mov dh, FLOOR_ROW - 8
 
 	; -- draw the ground
 	mov dl, 0
