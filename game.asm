@@ -58,14 +58,34 @@ CheckCoinMove:
 	dec coinCol
 	cmp coinCol, 1
 
-	; check the collision with the player and update the score if the player collects the coin
-	jg CheckCollisions
+	; check if the coin collided with the player and update the score
+	jg CheckCoinCollisions
 
 	; reset the coin to the right side of the screen
 	mov coinCol, SCREEN_WIDTH - 15
 
 ; check for collisions with the player
-CheckCollisions:
+CheckCoinCollisions:
+	; check if the coin collided with the player and update the score
+	mov eax, coinCol
+	cmp eax, PLAYER_COL
+
+	; if the coin is not in the same column as the player then skip checking the collision
+	jne CheckObstacleCollisions
+
+	; if the player is not on the ground then skip checking the collision
+	cmp playerRow, FLOOR_ROW - 2
+	jg CheckObstacleCollisions
+
+	; if the coin collided with the player, add to the score and reset the coin
+	add score, 50
+
+	; reset the coin to the right side of the screen
+	mov coinCol, SCREEN_WIDTH
+
+; check for collisions with obstacles
+CheckObstacleCollisions:
+
 
 DoneWorld:
 	ret
