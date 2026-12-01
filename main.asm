@@ -100,23 +100,19 @@ DrawFrame:
 
 GameVictory:
     call ShowVictory
-    call Crlf
-    call Crlf
-    call WaitMsg
-    jmp QuitGame
+    jmp EndPrompt
 
 GameOver:
     mov gameState, STATE_OVER
     call ShowGameOver
-    call Crlf
-    call Crlf
-    call WaitMsg
-    jmp QuitGame
+    jmp EndPrompt
+
 EndPrompt:
     call Crlf
     call Crlf
     mov edx, OFFSET retryMsg
     call WriteString
+
 ReadChoice:
     call ReadChar
     cmp al, 27
@@ -127,6 +123,7 @@ ReadChoice:
     call ResetGame
     call Clrscr
     jmp GameLoop
+    
 ; quit the game if the escape key is pressed
 QuitGame:
 
