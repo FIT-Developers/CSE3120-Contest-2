@@ -3,32 +3,29 @@ INCLUDE game.inc
 
 .code
 
-; update the heros position with velocity and gravity
+; update the player's position with velocity and gravity
 UpdatePlayer PROC
-	; check if the hero is jumping
+
+	; check if the player is jumping
 	cmp isJumping, 1
-
-	; if the hero is jumping, update the pos / velo
 	jne DonePlayer
-	mov eax, jumpVelocity
 
-	; update the hero position with veloc
+	; update the player position with the jump velocity and gravity
+	mov eax, playerRow
 	add eax, jumpVelocity
+	mov playerRow, eax
 
-	; apply gravity to the hero veloc
-	mov jumpVelocity, eax
+	; add the gravity to the jump velocity
+	add	jumpVelocity, GRAVITY
 
-	; update the hero's position w/ veloc
-	inc jumpVelocity
+	; check if the player landed on the ground
+	cmp playerRow, FLOOR_ROW
 
-	; check if the hero landed on the ground
-	cmp jumpVelocity, FLOOR_ROW
-
-	; if the hero landed, reset the jump state and veloc
+	; if the player landed, reset the jump state and velocity
 	jl DonePlayer
 
-	; reset jump state and veloc
-	mov jumpVelocity, FLOOR_ROW
+	; snap the player to the ground and reset the jump state and velocity
+	mov playerRow, FLOOR_ROW
 	mov jumpVelocity, 0
 	mov isJumping, 0
 
