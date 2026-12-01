@@ -81,7 +81,7 @@ NoKey:
     jne DrawFrame
     call AdvanceLevel
     cmp gameState, STATE_WIN
-    je QuitGame
+    je GameVictory
 
 DrawFrame:
     ; render the current frame
@@ -98,6 +98,13 @@ DrawFrame:
 
 	; loop back to the game loop
 	jmp GameLoop
+    
+GameVictory:
+    call ShowVictory
+    call Crlf
+    call Crlf
+    call WaitMsg
+    jmp QuitGame
 
 GameOver:
     mov gameState, STATE_OVER
