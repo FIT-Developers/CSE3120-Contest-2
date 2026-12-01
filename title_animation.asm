@@ -89,6 +89,7 @@ PlayStartupChime:
 DrawMenuLoop:
 	call Clrscr
 
+	; -- drawing the title banner, menu options, and waiting for user input
 	; draw the ascii title banner in lightCyan
 	mov eax, lightCyan + (black * 16)
 	call SetTextColor
@@ -106,6 +107,21 @@ DrawMenuLoop:
 	call SetTextColor
 	call ReadChar
 
+	; -- check the user input and jump to the appropriate label
+	; if the user presses 1, start the game
+	cmp al, '1'
+	je StartSelected
+
+	; if the user presses 2, show the how-to-play screen
+	cmp al, '2'
+	je ShowInstructions
+
+	; if the user presses 3 or ESC, exit the game
+	cmp al, '3'
+	je ExitSelected
+
+	cmp al, 27
+	je ExitSelected
 
 ; show the how-to-play screen
 ShowInstructions:
