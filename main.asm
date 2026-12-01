@@ -30,6 +30,10 @@ INCLUDE game.inc
 main PROC
 	call Clrscr
 
+    ; Initialize the first level
+    call InitLevel
+    mov gameState, STATE_PLAY
+
 ; loop to handle game states
 GameLoop:
 	; ReadKey and Delay is from the book
