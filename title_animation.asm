@@ -39,4 +39,25 @@ Beep PROTO dwFreq: DWORD,
 	            BYTE "     |#|  Spike Pipe     : Avoid! Cannot be stomped (-1 Life)", 0Dh, 0Ah, 0Dh, 0Ah
 	            BYTE "   GOAL: Survive all 3 stages on the World Map to win!", 0Dh, 0Ah, 0Dh, 0Ah
 	            BYTE "   Press any key to return to the Main Menu...", 0
+
+	; warning message for console window size
+	sizeWarnMsg BYTE " [!] Console window is too narrow for the 3D banner!", 0Dh, 0Ah
+	            BYTE "     Please maximize your terminal window (at least 95 columns wide),", 0Dh, 0Ah
+	            BYTE "     then press any key to re-check...", 0
+
+.code
+
+; show the main title menu
+showTitleMenu PROC
+
+; check the console window size
+CheckWindowSize:
+
+; play the startup chime
+PlayStartupChime:
+	; play a startup chime using the win32 Beep API
+
+; loop to draw the menu
+DrawMenuLoop:
+
 END
