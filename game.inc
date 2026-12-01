@@ -26,3 +26,5 @@ EXTERNDEF heroY:SDWORD, heroVelY:SDWORD, isJumping:BYTE
 ; rendering and game loop functions
 RenderFrame PROTO
 
+; update functions
+UpdatePlayer PROTO
