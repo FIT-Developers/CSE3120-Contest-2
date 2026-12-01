@@ -57,3 +57,4 @@ InitLevel PROTO
 
 CheckLevelComplete PROTO
 AdvanceLevel PROTO
+ShowGameOver PROTO

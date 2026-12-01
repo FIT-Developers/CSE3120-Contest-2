@@ -24,8 +24,9 @@ INCLUDE game.inc
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
 	levelLabel  BYTE "  LEVEL: ", 0
-
-
+	deathMsg BYTE "========== YOU DIED ==========", 0
+	finalScoreLabel BYTE "Final Score: ", 0
+	finalLevelLabel BYTE "Level Reached: ", 0
 
 .code
 
@@ -149,4 +150,21 @@ ErasePlayerLoop:
 
 	ret
 RenderFrame ENDP
+ShowGameOver PROC
+    call Clrscr
+    mov edx, OFFSET deathMsg
+    call WriteString
+    call Crlf
+    call Crlf
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+    call Crlf
+    mov edx, OFFSET finalLevelLabel
+    call WriteString
+    mov eax, currentLevel
+    call WriteDec
+    ret
+ShowGameOver ENDP
 END
