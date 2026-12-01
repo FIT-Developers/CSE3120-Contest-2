@@ -24,7 +24,9 @@ INCLUDE game.inc
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
 	levelLabel  BYTE "  LEVEL: ", 0
+
 	deathMsg BYTE "========== YOU DIED ==========", 0
+	victoryMsg BYTE "========== YOU WIN! ==========", 0
 	finalScoreLabel BYTE "Final Score: ", 0
 	finalLevelLabel BYTE "Level Reached: ", 0
 
@@ -167,4 +169,16 @@ ShowGameOver PROC
     call WriteDec
     ret
 ShowGameOver ENDP
+ShowVictory PROC
+    call Clrscr
+    mov edx, OFFSET victoryMsg
+    call WriteString
+    call Crlf
+    call Crlf
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+    ret
+ShowVictory ENDP
 END
