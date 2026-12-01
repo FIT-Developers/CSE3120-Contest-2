@@ -7,13 +7,16 @@ INCLUDE Irvine32.inc
 INCLUDE game.inc
 
 .data
-	gameState DWORD STATE_TITLE
+	gameState    DWORD STATE_TITLE
 	currentLevel DWORD 1
-	score DWORD 0
-	lives DWORD 3
-	heroY SDWORD GROUND_Y
-	heroVelocityY SDWORD 0
-	isJumping BYTE 0
+	score        DWORD 0
+	lives        DWORD 3
+
+	playerRow    SDWORD FLOOR_ROW
+	jumpVelocity SDWORD 0
+
+	isJumping    BYTE 0
+
 
 .code
 
@@ -45,7 +48,7 @@ GameLoop:
 
 	; set the jump state and velocity
 	mov isJumping, 1
-	mov heroVelocityY, -3
+	mov jumpVelocity, -3
 
 ; when no key is pressed, continue the game
 NoKey:
