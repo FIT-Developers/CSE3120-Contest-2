@@ -20,10 +20,21 @@ STATE_OVER  EQU 4
 
 
 ; -- Global state variables
-EXTERNDEF gameState:DWORD, currentLevel:DWORD, score:DWORD, lives:DWORD
+EXTERNDEF gameState:    DWORD,
+		  currentLevel: DWORD,
+		  score:        DWORD,
+		  lives:        DWORD
 
 ; -- Hero state variables
-EXTERNDEF playerRow:SDWORD, jumpVelocity:SDWORD, isJumping:BYTE
+EXTERNDEF playerRow:    SDWORD,
+          jumpVelocity: SDWORD,
+		  isJumping:    BYTE
+
+; -- Collision state variables
+EXTERNDEF obstacleCol:SDWORD,
+          coinCol:SDWORD,
+		  levelProgress:DWORD
+
 
 ; -- Functions
 ; rendering and game loop functions
@@ -31,3 +42,6 @@ RenderFrame PROTO
 
 ; update functions
 UpdatePlayer PROTO
+
+; update the world state (obstacles/coins/level progression)
+UpdateWorld PROTO
