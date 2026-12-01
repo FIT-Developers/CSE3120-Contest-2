@@ -65,6 +65,10 @@ NoKey:
 	; update the world state
 	call UpdateWorld
 
+	; exit the loop if the player has no lives left
+	cmp lives, 0
+	je QuitGame
+
 	; render the current frame
 	call RenderFrame
 	

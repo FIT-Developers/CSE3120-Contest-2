@@ -7,10 +7,10 @@ INCLUDE game.inc
 
 .data
 	; -- Ground
-	groundString BYTE "======================================================================", 0
+	groundString BYTE "===========================================================================", 0
 
 	; -- Clearing line to erase previous frame
-	clearLine BYTE "                                                                      ", 0
+	clearLine    BYTE "                                                                           ", 0
 
 	; -- Player
 	playerHead   BYTE "  o  ", 0
@@ -46,21 +46,28 @@ RenderFrame PROC
 	mov edx, OFFSET clearLine
 	call WriteString
 
-	; erase the player's vertical jump column (rows FLOOR_ROW - 8 to FLOOR_ROW)
-	mov ecx, 9
-	mov dh, FLOOR_ROW - 8
+	; erase the players vertical jump column (rows FLOOR_ROW - 11 to FLOOR_ROW)
+	mov ecx, 12
+	mov bl, FLOOR_ROW - 11
 
 ; loop to erase the player's column
 ErasePlayerLoop:
-		mov dl, PLAYER_COL
-		call Gotoxy
-		mov edx, OFFSET blankPlayer
-		call WriteString
+	; set the cursor position to the current row and player column
+	push ecx
+	mov dl, PLAYER_COL
+	mov dh, bl
+	call Gotoxy
 
-		; increment the row and loop until all rows are cleared
-		inc dh
+	; write the blank player string to erase the player at the current row
+	mov edx, OFFSET blankPlayer
+	call WriteString
 
-		loop ErasePlayerLoop
+	; pop ecx to restore the loop counter and increment the row
+	pop ecx
+
+	; increment the row to erase the next row of the player
+	inc bl
+	loop ErasePlayerLoop
 
 	; -- draw the ground
 	mov dl, 0
