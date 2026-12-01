@@ -30,10 +30,8 @@ INCLUDE game.inc
 main PROC
 	call Clrscr
 
-    ; Initialize the first level
-    call InitLevel
-    mov gameState, STATE_PLAY
-
+    call ResetGame
+    
 ; loop to handle game states
 GameLoop:
 	; ReadKey and Delay is from the book
@@ -98,7 +96,7 @@ DrawFrame:
 
 	; loop back to the game loop
 	jmp GameLoop
-    
+
 GameVictory:
     call ShowVictory
     call Crlf

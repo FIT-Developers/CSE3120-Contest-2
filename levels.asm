@@ -34,5 +34,12 @@ AdvanceLevel PROC
 FinalVictory:
     ret
 AdvanceLevel ENDP
-
+ResetGame PROC
+    mov currentLevel, 1
+    mov score, 0
+    mov lives, 3
+    mov gameState, STATE_PLAY
+    call InitLevel
+    ret
+ResetGame ENDP
 END

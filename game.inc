@@ -59,3 +59,4 @@ CheckLevelComplete PROTO
 AdvanceLevel PROTO
 ShowGameOver PROTO
 ShowVictory PROTO
+ResetGame PROTO
