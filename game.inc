@@ -49,3 +49,6 @@ UpdateWorld PROTO
 
 ; show the main title menu
 ShowTitleMenu PROTO
+
+; Initialize the current level
+InitLevel PROTO
