@@ -45,3 +45,6 @@ UpdatePlayer PROTO
 
 ; update the world state (obstacles/coins/level progression)
 UpdateWorld PROTO
+
+; show the main title menu
+ShowTitleMenu PROTO
