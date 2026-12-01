@@ -23,6 +23,7 @@ INCLUDE game.inc
 	obstacleCol   SDWORD SCREEN_WIDTH
 	coinCol       SDWORD SCREEN_WIDTH - 15
 	levelProgress DWORD 0
+    retryMsg BYTE "[R] Play Again    [ESC] Exit Game", 0
 
 
 .code
@@ -31,7 +32,7 @@ main PROC
 	call Clrscr
 
     call ResetGame
-    
+
 ; loop to handle game states
 GameLoop:
 	; ReadKey and Delay is from the book
@@ -111,7 +112,21 @@ GameOver:
     call Crlf
     call WaitMsg
     jmp QuitGame
-
+EndPrompt:
+    call Crlf
+    call Crlf
+    mov edx, OFFSET retryMsg
+    call WriteString
+ReadChoice:
+    call ReadChar
+    cmp al, 27
+    je QuitGame
+    or al, 20h
+    cmp al, 'r'
+    jne ReadChoice
+    call ResetGame
+    call Clrscr
+    jmp GameLoop
 ; quit the game if the escape key is pressed
 QuitGame:
 
