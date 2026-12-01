@@ -1,3 +1,6 @@
+; game.asm
+; handles the game state and logic for the console game
+
 INCLUDE Irvine32.inc
 INCLUDE game.inc
 

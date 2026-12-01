@@ -3,6 +3,9 @@
 ; CSE3120 Contest 2
 
 
+; main.asm
+; handles the main game loop and state management
+
 INCLUDE Irvine32.inc
 INCLUDE game.inc
 
