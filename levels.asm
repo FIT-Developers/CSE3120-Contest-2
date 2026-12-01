@@ -24,4 +24,15 @@ LevelNotComplete:
     ret
 CheckLevelComplete ENDP
 
+; Advance to the next level or finish the game
+AdvanceLevel PROC
+    cmp currentLevel, TOTAL_LEVELS
+    jae FinalVictory
+    inc currentLevel
+    call InitLevel
+    mov gameState, STATE_PLAY
+FinalVictory:
+    ret
+AdvanceLevel ENDP
+
 END

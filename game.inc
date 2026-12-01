@@ -56,3 +56,4 @@ ShowTitleMenu PROTO
 InitLevel PROTO
 
 CheckLevelComplete PROTO
+AdvanceLevel PROTO
