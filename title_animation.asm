@@ -17,4 +17,16 @@ Beep PROTO dwFreq: DWORD,
 	            BYTE "   ___) | |_| |  __/| |___|  _ <  |  __/| | /  \| |___| |___  |  _ <| |_| | |\  |        ", 0Dh, 0Ah
 	            BYTE "  |____/ \___/|_|   |_____|_| \_\ |_|  |___/_/\_\_____|_____| |_| \_\\___/|_| \_|        ", 0Dh, 0Ah
 	            BYTE " ========================================================================================", 0Dh, 0Ah, 0
+
+	; selectable menu options for the main title screen
+	menuOptions BYTE 0Dh, 0Ah
+	            BYTE "                         [ 1 ]  START GAME", 0Dh, 0Ah
+	            BYTE "                         [ 2 ]  HOW TO PLAY", 0Dh, 0Ah
+	            BYTE "                         [ 3 ]  EXIT", 0Dh, 0Ah, 0Dh, 0Ah
+	            BYTE "                     Select an option (1-3): ", 0
+
+	; invalid menu choice message
+	invalidMenu BYTE 0Dh, 0Ah, "                     Invalid choice! Press 1, 2, or 3.", 0
+
+
 END
