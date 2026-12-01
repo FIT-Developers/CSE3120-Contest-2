@@ -27,7 +27,7 @@ RenderFrame PROC
 	; clear the screen
 	call Clrscr
 
-	; draw the ground
+	; -- draw the ground
 	mov dl, 0
 	mov dh, FLOOR_ROW + 1
 	call Gotoxy
@@ -36,6 +36,7 @@ RenderFrame PROC
 	mov edx, OFFSET groundString
 	call WriteString
 
+	; -- draw the player
 	; draw player head 2 rows above the feet
 	mov dl, PLAYER_COL
 	mov dh, BYTE PTR playerRow
@@ -58,6 +59,26 @@ RenderFrame PROC
 	call Gotoxy
 	mov edx, OFFSET playerLegs
 	call WriteString
+
+
+	; -- draw the HUD with lives and score at the top left of the screen
+
+	; set x and y coordinates to the top left corner of the screen
+	mov dl, 0
+	mov dh, 0
+	call Gotoxy
+
+	; draw the number of lives
+	mov edx, OFFSET livesLabel
+	call WriteString
+	mov eax, lives
+	call WriteDec
+
+	; draw the score
+	mov edx, OFFSET scoreLabel
+	call WriteString
+	mov eax, score
+	call WriteDec
 
 	ret
 RenderFrame ENDP
