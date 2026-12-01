@@ -49,11 +49,22 @@ GameLoop:
 
 ; when no key is pressed, continue the game
 NoKey:
+	; update the heros position with velocity and gravity
+	call UpdatePlayer
+
+	; render the current frame
+	call RenderFrame
+	
+	; delay to control the game speed
+	mov eax, 50
+	call Delay
+
+	; loop back to the game loop
+	jmp GameLoop
 
 
 ; quit the game if the escape key is pressed
 QuitGame:
-
 
 	exit
 main ENDP
