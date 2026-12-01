@@ -23,12 +23,15 @@ INCLUDE game.inc
 	obstacleCol   SDWORD SCREEN_WIDTH
 	coinCol       SDWORD SCREEN_WIDTH - 15
 	levelProgress DWORD 0
+    retryMsg BYTE "[R] Play Again    [ESC] Exit Game", 0
 
 
 .code
 
 main PROC
 	call Clrscr
+
+    call ResetGame
 
 ; loop to handle game states
 GameLoop:
@@ -43,12 +46,14 @@ GameLoop:
 	cmp al, 27
 	je QuitGame
 
-	; this is the spacebar key
-	cmp al, ' '
+    ; Allow spacebar or up arrow to jump
+    cmp al, ' '
+    je TryJump
+    cmp ah, 48h
+    jne NoKey
 
-	; if the hero is not already jumping, set jump state and velocity
-	jne NoKey
-	cmp isJumping, 0
+    TryJump:
+    cmp isJumping, 0
 
 	; dont allow another jump
 	jne NoKey
@@ -65,21 +70,60 @@ NoKey:
 	; update the world state
 	call UpdateWorld
 
-	; exit the loop if the player has no lives left
-	cmp lives, 0
-	je QuitGame
+    ; Show the game-over screen when lives run out
+    cmp lives, 0
+    je GameOver
 
-	; render the current frame
-	call RenderFrame
+    ; Check level completion and advance if necessary
+    call CheckLevelComplete
+    cmp gameState, STATE_WIN
+    jne DrawFrame
+    call AdvanceLevel
+    cmp gameState, STATE_WIN
+    je GameVictory
+
+DrawFrame:
+    ; render the current frame
+    call RenderFrame
 	
-	; delay to control the game speed
-	mov eax, 50
-	call Delay
+	; Increase game speed as the level increases
+    mov eax, currentLevel
+    dec eax
+    imul eax, 10
+    mov ebx, 50
+    sub ebx, eax
+    mov eax, ebx
+    call Delay
 
 	; loop back to the game loop
 	jmp GameLoop
 
+GameVictory:
+    call ShowVictory
+    jmp EndPrompt
 
+GameOver:
+    mov gameState, STATE_OVER
+    call ShowGameOver
+    jmp EndPrompt
+
+EndPrompt:
+    call Crlf
+    call Crlf
+    mov edx, OFFSET retryMsg
+    call WriteString
+
+ReadChoice:
+    call ReadChar
+    cmp al, 27
+    je QuitGame
+    or al, 20h
+    cmp al, 'r'
+    jne ReadChoice
+    call ResetGame
+    call Clrscr
+    jmp GameLoop
+    
 ; quit the game if the escape key is pressed
 QuitGame:
 

@@ -23,8 +23,12 @@ INCLUDE game.inc
 	coinString  BYTE "(o)", 0
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
+	levelLabel  BYTE "  LEVEL: ", 0
 
-
+	deathMsg BYTE "========== YOU DIED ==========", 0
+	victoryMsg BYTE "========== YOU WIN! ==========", 0
+	finalScoreLabel BYTE "Final Score: ", 0
+	finalLevelLabel BYTE "Level Reached: ", 0
 
 .code
 
@@ -46,9 +50,9 @@ RenderFrame PROC
 	mov edx, OFFSET clearLine
 	call WriteString
 
-	; erase the players vertical jump column (rows FLOOR_ROW - 11 to FLOOR_ROW)
-	mov ecx, 12
-	mov bl, FLOOR_ROW - 11
+	; erase the player's full vertical jump range
+	mov ecx, 13
+	mov bl, FLOOR_ROW - 12
 
 ; loop to erase the player's column
 ErasePlayerLoop:
@@ -123,6 +127,12 @@ ErasePlayerLoop:
 	mov eax, score
 	call WriteDec
 
+	; draw the current level
+	mov edx, OFFSET levelLabel
+	call WriteString
+	mov eax, currentLevel
+	call WriteDec
+
 
 	; -- draw obstacles and coins
 
@@ -142,4 +152,33 @@ ErasePlayerLoop:
 
 	ret
 RenderFrame ENDP
+ShowGameOver PROC
+    call Clrscr
+    mov edx, OFFSET deathMsg
+    call WriteString
+    call Crlf
+    call Crlf
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+    call Crlf
+    mov edx, OFFSET finalLevelLabel
+    call WriteString
+    mov eax, currentLevel
+    call WriteDec
+    ret
+ShowGameOver ENDP
+ShowVictory PROC
+    call Clrscr
+    mov edx, OFFSET victoryMsg
+    call WriteString
+    call Crlf
+    call Crlf
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+    ret
+ShowVictory ENDP
 END
