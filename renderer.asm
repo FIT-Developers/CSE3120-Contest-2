@@ -23,6 +23,7 @@ INCLUDE game.inc
 	coinString  BYTE "(o)", 0
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
+	levelLabel  BYTE "  LEVEL: ", 0
 
 
 
@@ -121,6 +122,12 @@ ErasePlayerLoop:
 	mov edx, OFFSET scoreLabel
 	call WriteString
 	mov eax, score
+	call WriteDec
+
+	; draw the current level
+	mov edx, OFFSET levelLabel
+	call WriteString
+	mov eax, currentLevel
 	call WriteDec
 
 
