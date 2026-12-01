@@ -123,6 +123,19 @@ DrawMenuLoop:
 	cmp al, 27
 	je ExitSelected
 
+	; if the user presses an invalid key, show an error message and loop back to the menu
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET invalidMenu
+	call WriteString
+
+	; wait for 700 ms before looping back to the menu
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+	mov eax, 700
+	call Delay
+	jmp DrawMenuLoop
+
 ; show the how-to-play screen
 ShowInstructions:
 
