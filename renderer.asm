@@ -1,48 +1,42 @@
 INCLUDE Irvine32.inc
 INCLUDE game.inc
 
+
 .data
 	groundStr BYTE "======================================================================", 0
 	heroTop   BYTE " o ", 0
 	heroBot   BYTE "/|\", 0
 
+
 .code
-; game loop
+
+; render the game frame
 RenderFrame PROC
-
-	; draw the ground and hero on the screen
-	mov dl, 0
-	mov dh, GROUND_Y + 1
-
-	; set the cursor position in the console window
-	call Gotoxy
+	; clear the screen
+	call Clrscr
 
 	; draw the ground
+	mov dl, 0
+	mov dh, FLOOR_ROW + 1
+	call Gotoxy
 	mov edx, OFFSET groundStr
 	call WriteString
 
-	; draw the hero
-	mov dl, HERO_X
-	mov dh, BYTE PTR heroY
+	; draw top half of the player
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow
 	dec dh
-
 	call Gotoxy
-
-	; draw the top half of the hero
 	mov edx, OFFSET heroTop
 	call WriteString
 
-	; draw the bottom half of the hero
-	mov dl, HERO_X
-	mov dh, BYTE PTR heroY
-
+	; draw bottom half of the player
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow
 	call Gotoxy
-
-	; string for the bottom half of the hero character
 	mov edx, OFFSET heroBot
 	call WriteString
 
 	ret
 RenderFrame ENDP
-
 END
