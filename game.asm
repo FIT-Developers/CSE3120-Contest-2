@@ -35,6 +35,8 @@ DonePlayer:
 UpdatePlayer ENDP
 
 
+; ---------------------------------------------------------------------------------
+
 
 ; scroll obstacle and coin left, check collisions, and keep track of level progress
 UpdateWorld PROC
@@ -81,10 +83,28 @@ CheckCoinCollisions:
 	add score, 50
 
 	; reset the coin to the right side of the screen
-	mov coinCol, SCREEN_WIDTH
+	mov coinCol, SCREEN_WIDTH - 15
+
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
+
+	; check if the obstacle collided with the player and update the score
+	mov eax, obstacleCol
+	cmp eax, PLAYER_COL
+
+	; if the obstacle is not in the same column as the player then skip checking the collision
+	jne DoneWorld
+
+	; if the player jumped above the obstacle, skip checking the collision
+	cmp playerRow, FLOOR_ROW - 2
+	jl DoneWorld
+
+	; if the obstacle collided with the player, subtract from lives and reset the obstacle
+	sub lives, 1
+
+	; reset the obstacle to the right side of the screen
+	mov obstacleCol, SCREEN_WIDTH
 
 
 DoneWorld:
