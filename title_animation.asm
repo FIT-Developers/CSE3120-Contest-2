@@ -162,6 +162,9 @@ StartSelected:
 
 ; exit selected
 ExitSelected:
+	mov gameState, STATE_EXIT
+
+	ret
 
 ShowTitleMenu ENDP
 END
