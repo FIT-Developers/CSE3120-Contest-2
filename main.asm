@@ -47,12 +47,14 @@ GameLoop:
 	cmp al, 27
 	je QuitGame
 
-	; this is the spacebar key
-	cmp al, ' '
+    ; Allow spacebar or up arrow to jump
+    cmp al, ' '
+    je TryJump
+    cmp ah, 48h
+    jne NoKey
 
-	; if the hero is not already jumping, set jump state and velocity
-	jne NoKey
-	cmp isJumping, 0
+    TryJump:
+    cmp isJumping, 0
 
 	; dont allow another jump
 	jne NoKey
