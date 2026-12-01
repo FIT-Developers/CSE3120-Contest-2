@@ -52,6 +52,27 @@ showTitleMenu PROC
 
 ; check the console window size
 CheckWindowSize:
+	call Clrscr
+
+	; returns AX = rows (height), DX = columns (width)
+	call GetMaxXY
+	cmp dx, 95
+
+	; if console window is wide enough, jump to play the startup chime
+	jae PlayStartupChime
+
+	; warn user in lightRed if console window is narrower than 95 columns
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET sizeWarnMsg
+	call WriteString
+
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+	call ReadChar
+
+	; re-check the console window size after user presses a key
+	jmp CheckWindowSize
 
 ; play the startup chime
 PlayStartupChime:
