@@ -35,6 +35,7 @@ DonePlayer:
 UpdatePlayer ENDP
 
 
+
 ; scroll obstacle and coin left, check collisions, and keep track of level progress
 UpdateWorld PROC
 	; scroll the obstacle and coin left
@@ -50,6 +51,21 @@ UpdateWorld PROC
 	; add to the score and level progress
 	add score, 10
 	inc levelProgress
+
+; check if the coin is off the screen and reset it to the right side of the screen
+CheckCoinMove:
+	; scroll the coin left, then reset it
+	dec coinCol
+	cmp coinCol, 1
+
+	; check the collision with the player and update the score if the player collects the coin
+	jg CheckCollisions
+
+	; reset the coin to the right side of the screen
+	mov coinCol, SCREEN_WIDTH - 15
+
+; check for collisions with the player
+CheckCollisions:
 
 DoneWorld:
 	ret
