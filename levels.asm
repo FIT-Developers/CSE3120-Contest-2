@@ -14,4 +14,14 @@ InitLevel PROC
     ret
 InitLevel ENDP
 
+; Check whether the player has completed the level
+CheckLevelComplete PROC
+    cmp levelProgress, LEVEL_GOAL
+    jb LevelNotComplete
+    mov gameState, STATE_WIN
+
+LevelNotComplete:
+    ret
+CheckLevelComplete ENDP
+
 END

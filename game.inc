@@ -10,6 +10,8 @@ PLAYER_COL   EQU 10
 SCREEN_WIDTH EQU 70
 GRAVITY      EQU 1
 JUMP_FORCE   EQU -4
+LEVEL_GOAL   EQU 5
+TOTAL_LEVELS EQU 3
 
 ; -- Game states
 STATE_TITLE EQU 0
@@ -52,3 +54,5 @@ ShowTitleMenu PROTO
 
 ; Initialize the current level
 InitLevel PROTO
+
+CheckLevelComplete PROTO
