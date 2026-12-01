@@ -12,7 +12,7 @@ INCLUDE game.inc
 	score DWORD 0
 	lives DWORD 3
 	heroY SDWORD GROUND_Y
-	heroVelY SDWORD 0
+	heroVelocityY SDWORD 0
 	isJumping BYTE 0
 
 .code
@@ -28,6 +28,24 @@ GameLoop:
 
 	; check for the escape key to exit the game
 	jz NoKey
+
+	; check for the spacebar to jump
+	cmp al, 27
+	je QuitGame
+
+	; this is the spacebar key
+	cmp al, ' '
+
+	; if the hero is not already jumping, set jump state and velocity
+	jne NoKey
+	cmp isJumping, 0
+
+	; dont allow another jump
+	jne NoKey
+
+	; set the jump state and velocity
+	mov isJumping, 1
+	mov heroVelocityY, -3
 
 ; when no key is pressed, continue the game
 NoKey:
