@@ -16,6 +16,7 @@ INCLUDE game.inc
 	playerHead   BYTE "  o  ", 0
 	playerTorso  BYTE " /|\ ", 0
 	playerLegs   BYTE " / \ ", 0
+	blankPlayer  BYTE "     ", 0 ; used to erase the player when jumping
 
 	; -- Obstacle, coin, lives, and score
 	obstacleStr BYTE "|#|", 0
@@ -38,6 +39,7 @@ RenderFrame PROC
 	mov edx, OFFSET clearLine
 	call WriteString
 
+	; erase the obstacle row
 	mov dl, 0
 	mov dh, FLOOR_ROW
 	call Gotoxy
@@ -48,6 +50,18 @@ RenderFrame PROC
 	mov ecx, 9
 	mov dh, FLOOR_ROW - 8
 
+; loop to erase the player's column
+ErasePlayerLoop:
+		mov dl, PLAYER_COL
+		call Gotoxy
+		mov edx, OFFSET blankPlayer
+		call WriteString
+
+		; increment the row and loop until all rows are cleared
+		inc dh
+
+		loop ErasePlayerLoop
+
 	; -- draw the ground
 	mov dl, 0
 	mov dh, FLOOR_ROW + 1
@@ -56,6 +70,7 @@ RenderFrame PROC
 	; draw the ground string
 	mov edx, OFFSET groundString
 	call WriteString
+
 
 	; -- draw the player
 	; draw player head 2 rows above the feet
