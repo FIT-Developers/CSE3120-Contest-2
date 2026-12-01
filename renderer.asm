@@ -37,4 +37,12 @@ RenderFrame PROC
 	mov dh, BYTE PTR heroY
 
 	call Gotoxy
+
+	; string for the bottom half of the hero character
+	mov edx, OFFSET heroBot
+	call WriteString
+
+	ret
+RenderFrame ENDP
+
 END
