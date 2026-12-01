@@ -60,4 +60,14 @@ PlayStartupChime:
 ; loop to draw the menu
 DrawMenuLoop:
 
+; show the how-to-play screen
+ShowInstructions:
+
+; start selected
+StartSelected:
+
+; exit selected
+ExitSelected:
+
+ShowTitleMenu ENDP
 END
