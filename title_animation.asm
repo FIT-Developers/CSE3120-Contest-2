@@ -74,9 +74,16 @@ CheckWindowSize:
 	; re-check the console window size after user presses a key
 	jmp CheckWindowSize
 
-; play the startup chime
+; play the startup chime (using win32 beep api)
 PlayStartupChime:
-	; play a startup chime using the win32 Beep API
+	; C5, 523 Hz for 100 ms
+	INVOKE Beep, 523, 100
+
+	; E5, 659 Hz for 100 ms
+	INVOKE Beep, 659, 100
+
+	; G5, 784 Hz for 100 ms
+	INVOKE Beep, 784, 150
 
 ; loop to draw the menu
 DrawMenuLoop:
