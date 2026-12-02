@@ -30,17 +30,19 @@ Beep PROTO dwFreq: DWORD,
 	invalidMenu BYTE 0Dh, 0Ah, "                     Invalid choice! Press 1, 2, or 3.", 0
 
 	; ascii banner for the how-to-play screen
-	howToPlay   BYTE " ======================= HOW TO PLAY: SUPER PIXEL RUN =======================", 0Dh, 0Ah, 0Dh, 0Ah
-	            BYTE "   CONTROLS:", 0Dh, 0Ah
-	            BYTE "     [ SPACE ]  Jump over hazards or stomp enemies from above", 0Dh, 0Ah
-	            BYTE "     [  ESC  ]  Quit to menu / exit", 0Dh, 0Ah, 0Dh, 0Ah
-	            BYTE "   SCORING & COMBAT:", 0Dh, 0Ah
-	            BYTE "     (", 09Bh, ")  Gold Coin      : +50 PTS", 0Dh, 0Ah
-	            BYTE "     /o\  Walker Enemy   : Stomp from above for +100 PTS & bounce!", 0Dh, 0Ah
-	            BYTE "     /^\  Spike Pipe     : Avoid! Cannot be stomped (-1 Life)", 0Dh, 0Ah, 0Dh, 0Ah
-	            BYTE "   GOAL: Survive all 3 stages on the World Map to win!", 0Dh, 0Ah, 0Dh, 0Ah
-	            BYTE "   Press any key to return to the Main Menu...", 0
-
+howToPlay BYTE " ===== HOW TO PLAY: SUPER PIXEL RUN =====", 0Dh, 0Ah, 0Dh, 0Ah
+          BYTE "   CONTROLS:", 0Dh, 0Ah
+          BYTE "     SPACE / UP : Jump", 0Dh, 0Ah
+          BYTE "     DOWN       : Toggle crouching", 0Dh, 0Ah
+          BYTE "     ESC        : Exit game", 0Dh, 0Ah
+          BYTE "     R          : Replay after game ends", 0Dh, 0Ah, 0Dh, 0Ah
+          BYTE "   SCORING AND HAZARDS:", 0Dh, 0Ah
+          BYTE "     Coins: +50 points", 0Dh, 0Ah
+          BYTE "     Spikes: Jump over them for +10 points", 0Dh, 0Ah
+          BYTE "     Birds: Crouch or jump above them", 0Dh, 0Ah
+          BYTE "   Pass 5 spikes per stage. Complete 3 stages to win!", 0Dh, 0Ah
+          BYTE "   Press any key to return to the Main Menu...", 0
+		  
 	; warning message for console window size
 	sizeWarnMsg BYTE " [!] Console window is too narrow for the 3D banner!", 0Dh, 0Ah
 	            BYTE "     Please maximize your terminal window (at least 95 columns wide),", 0Dh, 0Ah
