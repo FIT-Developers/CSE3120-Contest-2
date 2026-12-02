@@ -34,9 +34,9 @@ Beep PROTO dwFreq: DWORD,
 	            BYTE "     [ SPACE ]  Jump over hazards or stomp enemies from above", 0Dh, 0Ah
 	            BYTE "     [  ESC  ]  Quit to menu / exit", 0Dh, 0Ah, 0Dh, 0Ah
 	            BYTE "   SCORING & COMBAT:", 0Dh, 0Ah
-	            BYTE "     (o)  Gold Coin      : +50 PTS", 0Dh, 0Ah
-	            BYTE "     <o>  Walker Enemy   : Stomp from above for +100 PTS & bounce!", 0Dh, 0Ah
-	            BYTE "     |#|  Spike Pipe     : Avoid! Cannot be stomped (-1 Life)", 0Dh, 0Ah, 0Dh, 0Ah
+	            BYTE "     (", 09Bh, ")  Gold Coin      : +50 PTS", 0Dh, 0Ah
+	            BYTE "     /o\  Walker Enemy   : Stomp from above for +100 PTS & bounce!", 0Dh, 0Ah
+	            BYTE "     /^\  Spike Pipe     : Avoid! Cannot be stomped (-1 Life)", 0Dh, 0Ah, 0Dh, 0Ah
 	            BYTE "   GOAL: Survive all 3 stages on the World Map to win!", 0Dh, 0Ah, 0Dh, 0Ah
 	            BYTE "   Press any key to return to the Main Menu...", 0
 

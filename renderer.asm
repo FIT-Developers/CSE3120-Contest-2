@@ -14,8 +14,9 @@ INCLUDE game.inc
 	blankPlayer  BYTE "     ", 0 ; used to erase the player when jumping
 
 	; -- Obstacle, coin, lives, and score
-	obstacleStr BYTE "|#|", 0
-	coinString  BYTE "(o)", 0
+	obstacleStr BYTE "/^\", 0
+	walkerStr   BYTE "/o\", 0
+	coinString  BYTE "(", 09Bh, ")", 0 ; renders as (¢) in windows console
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
 	levelLabel  BYTE "  LEVEL: ", 0
@@ -120,16 +121,20 @@ SetHUDColor:
 
 	; -- draw obstacles and coins
 
-	; draw ground obstacle at the position (obstacleCol, FLOOR_ROW)
+	; draw ground spike hazard in lightRed at (obstacleCol, FLOOR_ROW)
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
 	mov dl, BYTE PTR obstacleCol
 	mov dh, FLOOR_ROW
 	call Gotoxy
 	mov edx, OFFSET obstacleStr
 	call WriteString
 
-	; draw floating coin at (coinCol, FLOOR_ROW - 3)
+	; draw floating gold coin in yellow at (coinCol, FLOOR_ROW - 5)
+	mov eax, yellow + (black * 16)
+	call SetTextColor
 	mov dl, BYTE PTR coinCol
-	mov dh, FLOOR_ROW - 3
+	mov dh, FLOOR_ROW - 5
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
