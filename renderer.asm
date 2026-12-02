@@ -20,8 +20,8 @@ INCLUDE game.inc
 	scoreLabel  BYTE "  SCORE: ", 0
 	levelLabel  BYTE "  LEVEL: ", 0
 
-	deathMsg BYTE "========== YOU DIED ==========", 0
-	victoryMsg BYTE "========== YOU WIN! ==========", 0
+	gameOverMsg BYTE "========== GAME OVER ==========", 0
+	victoryMsg  BYTE "========== YOU WIN! ==========", 0
 	finalScoreLabel BYTE "Final Score: ", 0
 	finalLevelLabel BYTE "Level Reached: ", 0
 
@@ -88,19 +88,21 @@ ErasePlayerLoop:
 	; color the lives depending on how many are left
 	mov eax, lightgreen + (black * 16)
 	cmp lives, 2
-	ja SetLivesColor
+	ja SetHUDColor
 	mov eax, yellow + (black * 16)
-	je SetLivesColor
+	je SetHUDColor
 	mov eax, lightRed + (black * 16)
 
-; set the lives and score color and draw the HUD
-SetLivesColor:
+; sets the color for lives, score, and level in the HUD
+SetHUDColor:
+	; lives
 	call SetTextColor
 	mov edx, OFFSET livesLabel
 	call WriteString
 	mov eax, lives
 	call WriteDec
 
+	; score
 	mov eax, yellow + (black * 16)
 	call SetTextColor
 	mov edx, OFFSET scoreLabel
@@ -108,6 +110,7 @@ SetLivesColor:
 	mov eax, score
 	call WriteDec
 
+	; level
 	mov eax, lightCyan + (black * 16)
 	call SetTextColor
 	mov edx, OFFSET levelLabel
@@ -138,31 +141,70 @@ SetLivesColor:
 RenderFrame ENDP
 ShowGameOver PROC
     call Clrscr
-    mov edx, OFFSET deathMsg
+
+	; show the game over message in lightRed
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+    mov edx, OFFSET gameOverMsg
     call WriteString
     call Crlf
     call Crlf
+
+	; show the final score and level reached in yellow
+    mov eax, yellow + (black * 16)
+    call SetTextColor
     mov edx, OFFSET finalScoreLabel
     call WriteString
     mov eax, score
     call WriteDec
     call Crlf
+
+	; show the final level reached in lightCyan
+	mov eax, lightCyan + (black * 16)
+    call SetTextColor
     mov edx, OFFSET finalLevelLabel
     call WriteString
     mov eax, currentLevel
     call WriteDec
+
+	; reset the text color to lightGray and wait for user input
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+
     ret
 ShowGameOver ENDP
 ShowVictory PROC
     call Clrscr
+
+	; show the victory message in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
     mov edx, OFFSET victoryMsg
     call WriteString
     call Crlf
     call Crlf
+
+	; show the final score in yellow
+	mov eax, yellow + (black * 16)
+	call SetTextColor
     mov edx, OFFSET finalScoreLabel
     call WriteString
     mov eax, score
     call WriteDec
+
+	; show the final level reached in lightCyan
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	call Crlf
+	mov edx, OFFSET finalLevelLabel
+	call WriteString
+	mov eax, currentLevel
+	call WriteDec
+
+	; reset the text color to lightGray and wait for user input
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+
     ret
 ShowVictory ENDP
 END
