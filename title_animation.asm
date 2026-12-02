@@ -151,6 +151,27 @@ CheckJump2:
 
 ; draw the demo hero at (demoCol, demoFeetRow - 3 thru demoFeetRow)
 DrawDemoHero:
+	; cap
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov dl, demoCol
+	mov dh, demoFeetRow
+	sub dh, 3
+	call Gotoxy
+	mov edx, OFFSET demoCap
+	call WriteString
+
+	; face
+	mov eax, yellow + (black * 16)
+	call SetTextColor
+	mov dl, demoCol
+	mov dh, demoFeetRow
+	sub dh, 2
+	call Gotoxy
+	mov edx, OFFSET demoFace
+	call WriteString
+
+
 
 
 ; show the main title menu
