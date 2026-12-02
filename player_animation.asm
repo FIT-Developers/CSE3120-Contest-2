@@ -73,3 +73,24 @@ PrintBody:
 	jl DrawLegsA
 	mov edx, OFFSET heroLegsB
 	jmp PrintLegs
+
+; draw the player running legs frame B
+DrawLegsFrameB:
+	mov edx, OFFSET heroLegsB
+	jmp PrintLegs
+
+; draw the player jumping legs
+DrawJumpLegs:
+	mov edx, OFFSET heroJumpLegs
+	jmp PrintLegs
+
+; print the legs
+PrintLegs:
+	call WriteString
+
+	; reset the text color to lightGray
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+	ret
+DrawPlayer ENDP
+END
