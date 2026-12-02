@@ -63,6 +63,28 @@ Beep PROTO dwFreq: DWORD,
 
 .code
 
+; runs a short demo of the game on the title screen, with a running player, coin, and enemy
+PlayTitleDemo PROC
+	mov demoCol, 2
+	mov coinTaken, 0
+	mov enemyDead, 0
+DemoLoop:
+	cmp demoCol, 81
+	ja DemoDone
+	mov ecx, 4
+	mov bl, 0
+EraseDemoCol:
+	push ecx
+	mov dl, demoCol
+	dec dl
+	mov dh, bl
+	call Gotoxy
+	mov edx, OFFSET demoBlank
+	call WriteString
+	pop ecx
+	inc bl
+	loop EraseDemoCol
+
 ; show the main title menu
 showTitleMenu PROC
 
