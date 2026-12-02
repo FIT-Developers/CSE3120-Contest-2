@@ -79,7 +79,7 @@ CheckCoinCollisions:
 	jne CheckObstacleCollisions
 
 	; if the player is not on the ground then skip checking the collision
-	cmp playerRow, FLOOR_ROW - 2
+	cmp playerRow, FLOOR_ROW - 3
 	jg CheckObstacleCollisions
 
 	; if the coin collided with the player, add to the score and reset the coin

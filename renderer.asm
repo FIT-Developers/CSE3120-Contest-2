@@ -11,20 +11,20 @@ INCLUDE game.inc
 
 	; -- Clearing line to erase previous frame
 	clearLine    BYTE "                                                                           ", 0
-
-	; -- Player
-	playerHead   BYTE "  o  ", 0
-	playerTorso  BYTE " /|\ ", 0
-	playerLegs   BYTE " / \ ", 0
 	blankPlayer  BYTE "     ", 0 ; used to erase the player when jumping
 
 	; -- Obstacle, coin, lives, and score
-	obstacleStr BYTE "|#|", 0
-	coinString  BYTE "(o)", 0
+	obstacleStr BYTE "/^\", 0
+	walkerStr   BYTE "/o\", 0
+	coinString  BYTE "(", 09Bh, ")", 0 ; renders as (¢) in windows console
 	livesLabel  BYTE "LIVES: ", 0
 	scoreLabel  BYTE "  SCORE: ", 0
+	levelLabel  BYTE "  LEVEL: ", 0
 
-
+	gameOverMsg BYTE "========== GAME OVER ==========", 0
+	victoryMsg  BYTE "========== YOU WIN! ==========", 0
+	finalScoreLabel BYTE "Final Score: ", 0
+	finalLevelLabel BYTE "Level Reached: ", 0
 
 .code
 
@@ -34,7 +34,7 @@ RenderFrame PROC
 	; -- erase the previous frame by clearing the screen
 	; erase coin row (FLOOR_ROW - 3) and obstacle row (FLOOR_ROW) without Clrscr flicker
 	mov dl, 0
-	mov dh, FLOOR_ROW - 3
+	mov dh, FLOOR_ROW - 5
 	call Gotoxy
 	mov edx, OFFSET clearLine
 	call WriteString
@@ -46,9 +46,9 @@ RenderFrame PROC
 	mov edx, OFFSET clearLine
 	call WriteString
 
-	; erase the players vertical jump column (rows FLOOR_ROW - 11 to FLOOR_ROW)
-	mov ecx, 12
-	mov bl, FLOOR_ROW - 11
+	; erase the player's full vertical jump range
+	mov ecx, 14
+	mov bl, FLOOR_ROW - 13
 
 ; loop to erase the player's column
 ErasePlayerLoop:
@@ -69,38 +69,13 @@ ErasePlayerLoop:
 	inc bl
 	loop ErasePlayerLoop
 
-	; -- draw the ground
+	; -- draw the ground in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
 	mov dl, 0
 	mov dh, FLOOR_ROW + 1
 	call Gotoxy
-
-	; draw the ground string
 	mov edx, OFFSET groundString
-	call WriteString
-
-
-	; -- draw the player
-	; draw player head 2 rows above the feet
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	sub dh, 2
-	call Gotoxy
-	mov edx, OFFSET playerHead
-	call WriteString
-
-	; draw player torso 1 row above feet
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	dec dh
-	call Gotoxy
-	mov edx, OFFSET playerTorso
-	call WriteString
-
-	; draw player legs on playerRow, above the ground
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	call Gotoxy
-	mov edx, OFFSET playerLegs
 	call WriteString
 
 
@@ -111,35 +86,130 @@ ErasePlayerLoop:
 	mov dh, 0
 	call Gotoxy
 
-	; draw the number of lives
+	; color the lives depending on how many are left
+	mov eax, lightgreen + (black * 16)
+	cmp lives, 2
+	ja SetHUDColor
+	mov eax, yellow + (black * 16)
+	je SetHUDColor
+	mov eax, lightRed + (black * 16)
+
+; sets the color for lives, score, and level in the HUD
+SetHUDColor:
+	; lives
+	call SetTextColor
 	mov edx, OFFSET livesLabel
 	call WriteString
 	mov eax, lives
 	call WriteDec
 
-	; draw the score
+	; score
+	mov eax, yellow + (black * 16)
+	call SetTextColor
 	mov edx, OFFSET scoreLabel
 	call WriteString
 	mov eax, score
 	call WriteDec
 
+	; level
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET levelLabel
+	call WriteString
+	mov eax, currentLevel
+	call WriteDec
 
 	; -- draw obstacles and coins
 
-	; draw ground obstacle at the position (obstacleCol, FLOOR_ROW)
+	; draw ground spike hazard in lightRed at (obstacleCol, FLOOR_ROW)
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
 	mov dl, BYTE PTR obstacleCol
 	mov dh, FLOOR_ROW
 	call Gotoxy
 	mov edx, OFFSET obstacleStr
 	call WriteString
 
-	; draw floating coin at (coinCol, FLOOR_ROW - 3)
+	; draw floating gold coin in yellow at (coinCol, FLOOR_ROW - 5)
+	mov eax, yellow + (black * 16)
+	call SetTextColor
 	mov dl, BYTE PTR coinCol
-	mov dh, FLOOR_ROW - 3
+	mov dh, FLOOR_ROW - 5
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
 
+	; -- draw the player at (PLAYER_COL, playerRow - 3 .. playerRow)
+	call DrawPlayer
+
 	ret
 RenderFrame ENDP
+ShowGameOver PROC
+    call Clrscr
+
+	; show the game over message in lightRed
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+    mov edx, OFFSET gameOverMsg
+    call WriteString
+    call Crlf
+    call Crlf
+
+	; show the final score and level reached in yellow
+    mov eax, yellow + (black * 16)
+    call SetTextColor
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+    call Crlf
+
+	; show the final level reached in lightCyan
+	mov eax, lightCyan + (black * 16)
+    call SetTextColor
+    mov edx, OFFSET finalLevelLabel
+    call WriteString
+    mov eax, currentLevel
+    call WriteDec
+
+	; reset the text color to lightGray and wait for user input
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+
+    ret
+ShowGameOver ENDP
+ShowVictory PROC
+    call Clrscr
+
+	; show the victory message in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+    mov edx, OFFSET victoryMsg
+    call WriteString
+    call Crlf
+    call Crlf
+
+	; show the final score in yellow
+	mov eax, yellow + (black * 16)
+	call SetTextColor
+    mov edx, OFFSET finalScoreLabel
+    call WriteString
+    mov eax, score
+    call WriteDec
+
+	; show the final level reached in lightCyan
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	call Crlf
+	mov edx, OFFSET finalLevelLabel
+	call WriteString
+	mov eax, currentLevel
+	call WriteDec
+
+	; reset the text color to lightGray and wait for user input
+	mov eax, lightGray + (black * 16)
+	call SetTextColor
+
+    ret
+ShowVictory ENDP
 END
