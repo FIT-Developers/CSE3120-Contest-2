@@ -13,6 +13,7 @@
 	heroLegsA    BYTE " / \ ", 0 ; run frame 1
 	heroLegsB    BYTE " | | ", 0 ; run frame 2
 	heroJumpLegs BYTE " /-\ ", 0 ; tucked legs when jumping
+	heroCrouchLegs BYTE " /_\ ", 0
 	animationTick     BYTE 0 ; toggles every few frames for running legs
 
 .code
@@ -48,9 +49,11 @@ DrawFace:
     call Gotoxy
     mov edx, OFFSET heroFace
     call WriteString
-	
+
 	; draw the body at row = playerRow - 1, in lightRed
-	mov eax, lightRed + (black * 16)
+	cmp isCrouching, 1
+	je DrawLegs
+	mov eax, lightRed + (black * 16)	
 	call SetTextColor
 	mov dl, PLAYER_COL
 	mov dh, BYTE PTR playerRow
@@ -69,14 +72,17 @@ DrawJumpBody:
 PrintBody:
 	call WriteString
 
-	; draw the overalls/legs at row = playerRow in lightBlue
+; draw the overalls/legs at row = playerRow in lightBlue
+DrawLegs:
 	mov eax, lightBlue + (black * 16)
 	call SetTextColor
 	mov dl, PLAYER_COL
 	mov dh, BYTE PTR playerRow
 	call Gotoxy
+	cmp isCrouching, 1
+	je DrawCrouchLegs
 	cmp isJumping, 1
-	je DrawJumpLegs
+	je DrawJumpLegs	
 	test animationTick, 4
 	jnz DrawLegsFrameB
 	mov edx, OFFSET heroLegsA
@@ -91,6 +97,10 @@ DrawLegsFrameB:
 DrawJumpLegs:
 	mov edx, OFFSET heroJumpLegs
 	jmp PrintLegs
+
+DrawCrouchLegs:
+    mov edx, OFFSET heroCrouchLegs
+    jmp PrintLegs
 
 ; print the legs
 PrintLegs:
