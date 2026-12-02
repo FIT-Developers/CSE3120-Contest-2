@@ -30,3 +30,24 @@ DrawPlayer PROC
 	call Gotoxy
 	mov edx, OFFSET heroCap
 	call WriteString
+
+	; draw the face at row = playerRow - 2, in yellow
+	mov eax, yellow + (black * 16)
+	call SetTextColor
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow
+	sub dh, 2
+	call Gotoxy
+	mov edx, OFFSET heroFace
+	call WriteString
+
+	; draw the body at row = playerRow - 1, in lightRed
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow
+	dec dh
+	call Gotoxy
+	cmp isJumping, 1
+	je DrawJumpBody
+	
