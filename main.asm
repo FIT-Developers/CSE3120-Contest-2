@@ -34,6 +34,7 @@ main PROC
     call ShowTitleMenu
     cmp gameState, STATE_EXIT
     je QuitGame
+    call Clrscr
 
     call ResetGame
 

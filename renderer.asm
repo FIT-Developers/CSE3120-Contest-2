@@ -46,8 +46,8 @@ RenderFrame PROC
 	call WriteString
 
 	; erase the player's full vertical jump range
-	mov ecx, 13
-	mov bl, FLOOR_ROW - 12
+	mov ecx, 14
+	mov bl, FLOOR_ROW - 13
 
 ; loop to erase the player's column
 ErasePlayerLoop:
@@ -68,12 +68,12 @@ ErasePlayerLoop:
 	inc bl
 	loop ErasePlayerLoop
 
-	; -- draw the ground
+	; -- draw the ground in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
 	mov dl, 0
 	mov dh, FLOOR_ROW + 1
 	call Gotoxy
-
-	; draw the ground string
 	mov edx, OFFSET groundString
 	call WriteString
 
@@ -84,6 +84,14 @@ ErasePlayerLoop:
 	mov dl, 0
 	mov dh, 0
 	call Gotoxy
+
+	; color the lives depending on how many are left
+	mov eax, lightgreen + (black * 16)
+	cmp lives, 2
+	ja SetLivesColor
+	mov eax, yellow + (black * 16)
+	je SetLivesColor
+	mov eax, lightRed + (black * 16)
 
 	; draw the number of lives
 	mov edx, OFFSET livesLabel
