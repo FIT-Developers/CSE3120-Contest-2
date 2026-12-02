@@ -25,7 +25,7 @@ DrawPlayer PROC
 	mov eax, lightRed + (black * 16)
 	call SetTextColor
 	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow - 3
+	mov dh, BYTE PTR playerRow
 	sub dh, 3
 	call Gotoxy
 	mov edx, OFFSET heroCap
@@ -69,9 +69,9 @@ PrintBody:
 	call Gotoxy
 	cmp isJumping, 1
 	je DrawJumpLegs
-	cmp animationTick, 4
-	jl DrawLegsA
-	mov edx, OFFSET heroLegsB
+	test animationTick, 4
+	jnz DrawLegsFrameB
+	mov edx, OFFSET heroLegsA
 	jmp PrintLegs
 
 ; draw the player running legs frame B
