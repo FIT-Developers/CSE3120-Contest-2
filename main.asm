@@ -19,6 +19,7 @@ INCLUDE game.inc
 	jumpVelocity  SDWORD 0
 
 	isJumping     BYTE 0
+    isCrouching   BYTE 0
 
 	obstacleCol   SDWORD SCREEN_WIDTH
 	coinCol       SDWORD SCREEN_WIDTH - 15

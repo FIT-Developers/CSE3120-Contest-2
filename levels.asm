@@ -8,6 +8,7 @@ InitLevel PROC
     mov playerRow, FLOOR_ROW
     mov jumpVelocity, 0
     mov isJumping, 0
+    mov isCrouching, 0
     mov obstacleCol, SCREEN_WIDTH
     mov coinCol, SCREEN_WIDTH - 15
     mov levelProgress, 0

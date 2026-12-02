@@ -31,7 +31,8 @@ EXTERNDEF gameState:    DWORD,
 ; -- Hero state variables
 EXTERNDEF playerRow:    SDWORD,
           jumpVelocity: SDWORD,
-		  isJumping:    BYTE
+		  isJumping:    BYTE,
+		  isCrouchin:   BYTE
 
 ; -- Collision state variables
 EXTERNDEF obstacleCol:SDWORD,
