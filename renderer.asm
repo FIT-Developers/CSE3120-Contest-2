@@ -11,11 +11,6 @@ INCLUDE game.inc
 
 	; -- Clearing line to erase previous frame
 	clearLine    BYTE "                                                                           ", 0
-
-	; -- Player
-	playerHead   BYTE "  o  ", 0
-	playerTorso  BYTE " /|\ ", 0
-	playerLegs   BYTE " / \ ", 0
 	blankPlayer  BYTE "     ", 0 ; used to erase the player when jumping
 
 	; -- Obstacle, coin, lives, and score
@@ -83,31 +78,6 @@ ErasePlayerLoop:
 	call WriteString
 
 
-	; -- draw the player
-	; draw player head 2 rows above the feet
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	sub dh, 2
-	call Gotoxy
-	mov edx, OFFSET playerHead
-	call WriteString
-
-	; draw player torso 1 row above feet
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	dec dh
-	call Gotoxy
-	mov edx, OFFSET playerTorso
-	call WriteString
-
-	; draw player legs on playerRow, above the ground
-	mov dl, PLAYER_COL
-	mov dh, BYTE PTR playerRow
-	call Gotoxy
-	mov edx, OFFSET playerLegs
-	call WriteString
-
-
 	; -- draw the HUD with lives and score at the top left of the screen
 
 	; set x and y coordinates to the top left corner of the screen
@@ -149,6 +119,9 @@ ErasePlayerLoop:
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
+
+	; -- draw the player at (PLAYER_COL, playerRow - 3 .. playerRow)
+	call DrawPlayer
 
 	ret
 RenderFrame ENDP
