@@ -14,3 +14,19 @@
 	heroLegsB    BYTE " | | ", 0 ; run frame 2
 	heroJumpLegs BYTE " /-\ ", 0 ; tucked legs when jumping
 	animationTick     BYTE 0 ; toggles every few frames for running legs
+
+.code
+
+; draw the player at (PLAYER_COL, playerRow - 3 .. playerRow)
+DrawPlayer PROC
+	inc animationTick
+
+	; draw the cap at row = playerRow - 3, in lightRed
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow - 3
+	sub dh, 3
+	call Gotoxy
+	mov edx, OFFSET heroCap
+	call WriteString
