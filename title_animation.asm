@@ -105,7 +105,7 @@ EraseDemoCol:
 ; draw walker enemy at col 60, row 3 (until stomped)
 DrawDemoEnemy:
 	cmp enemyDead, 1
-	je GetHeroHeight
+	je CalculateHeroHeight
 	mov eax, brown + (black * 16)
 	call SetTextColor
 	mov dl, 60
@@ -113,6 +113,27 @@ DrawDemoEnemy:
 	call Gotoxy
 	mov edx, OFFSET demoEnemy
 	call WriteString
+
+; calculate the hero's height based on whether the coin was collected or the enemy was stomped
+CalculateHeroHeight:
+	; jump arc 1 (cols 30 thru 38) to grab coin, and jump arc 2 (cols 55 thru 63) to stomp enemy
+	mov demoFeetRow, 3
+	cmp demoCol, 30
+	jb CheckJump2
+
+	cmp demoCol, 38
+	ja CheckJump2
+
+	mov demoFeetRow, 2
+	cmp demoCol, 34
+	jne DrawDemoHero
+
+	cmp coinTaken, 0
+	jne DrawDemoHero
+
+	mov coinTaken, 1
+	INVOKE Beep, 988, 60
+	jmp DrawDemoHero
 
 ; show the main title menu
 showTitleMenu PROC
