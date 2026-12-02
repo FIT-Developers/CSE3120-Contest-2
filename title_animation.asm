@@ -135,6 +135,24 @@ CalculateHeroHeight:
 	INVOKE Beep, 988, 60
 	jmp DrawDemoHero
 
+; jump arc 2 (cols 55 thru 63) to stomp enemy
+CheckJump2:
+	cmp demoCol, 55
+	jb DrawDemoHero
+	cmp demoCol, 63
+	ja DrawDemoHero
+	mov demoFeetRow, 2
+	cmp demoCol, 60
+	jne DrawDemoHero
+	cmp enemyDead, 0
+	jne DrawDemoHero
+	mov enemyDead, 1
+	INVOKE Beep, 330, 70
+
+; draw the demo hero at (demoCol, demoFeetRow - 3 thru demoFeetRow)
+DrawDemoHero:
+
+
 ; show the main title menu
 showTitleMenu PROC
 
