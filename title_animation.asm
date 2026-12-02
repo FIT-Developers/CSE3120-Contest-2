@@ -10,7 +10,7 @@ Beep PROTO dwFreq: DWORD,
 
 .data
 	; 3D ascii banner
-	titleBanner BYTE 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah ; 4 blank lines for spacing so the hero can run across the screen
+	titleBanner BYTE 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah ; 5 blank lines for spacing so the hero can run across the screen
 	            BYTE " ========================================================================================", 0Dh, 0Ah
 	            BYTE "   ____  _   _ ____  _____ ____    ____ _____  _______ _       ____  _   _ _   _         ", 0Dh, 0Ah
 	            BYTE "  / ___|| | | |  _ \| ____|  _ \  |  _ \_ _\ \/ / ____| |     |  _ \| | | | \ | |        ", 0Dh, 0Ah
@@ -57,7 +57,7 @@ Beep PROTO dwFreq: DWORD,
 	demoCoin    BYTE "(", 09Bh, ")", 0
 	demoEnemy   BYTE "/o\", 0
 	demoCol     BYTE 2
-	demoFeetRow BYTE 3
+	demoFeetRow BYTE 4
 	coinTaken   BYTE 0
 	enemyDead   BYTE 0
 
@@ -75,7 +75,7 @@ DemoLoop:
 	ja DemoDone
 
 	; erases previous hero column (rows 0 thru 3)
-	mov ecx, 4
+	mov ecx, 5
 	mov bl, 0
 
 ; erases the previous hero column (rows 0 thru 3)
@@ -97,7 +97,7 @@ EraseDemoCol:
 	mov eax, yellow + (black * 16)
 	call SetTextColor
 	mov dl, 34
-	mov dh, 1
+	mov dh, 2
 	call Gotoxy
 	mov edx, OFFSET demoCoin
 	call WriteString
@@ -109,7 +109,7 @@ DrawDemoEnemy:
 	mov eax, brown + (black * 16)
 	call SetTextColor
 	mov dl, 60
-	mov dh, 3
+	mov dh, 4
 	call Gotoxy
 	mov edx, OFFSET demoEnemy
 	call WriteString
@@ -117,14 +117,14 @@ DrawDemoEnemy:
 ; calculate the hero's height based on whether the coin was collected or the enemy was stomped
 CalculateHeroHeight:
 	; jump arc 1 (cols 30 thru 38) to grab coin, and jump arc 2 (cols 55 thru 63) to stomp enemy
-	mov demoFeetRow, 3
+	mov demoFeetRow, 4
 	cmp demoCol, 30
 	jb CheckJump2
 
 	cmp demoCol, 38
 	ja CheckJump2
 
-	mov demoFeetRow, 2
+	mov demoFeetRow, 3
 	cmp demoCol, 34
 	jne DrawDemoHero
 
@@ -141,7 +141,7 @@ CheckJump2:
 	jb DrawDemoHero
 	cmp demoCol, 63
 	ja DrawDemoHero
-	mov demoFeetRow, 2
+	mov demoFeetRow, 3
 	cmp demoCol, 60
 	jne DrawDemoHero
 	cmp enemyDead, 0
@@ -179,7 +179,7 @@ DrawDemoHero:
 	dec dh
 	call Gotoxy
 	mov edx, OFFSET demoRunBody
-	cmp demoFeetRow, 2
+	cmp demoFeetRow, 3
 	jne PrintDemoTorso
 	mov edx, OFFSET demoJmpBody
 
@@ -214,7 +214,7 @@ PrintDemoLegs:
 
 ; demo done, erase the final column of the demo hero, coin, and enemy
 DemoDone:
-	mov ecx, 4
+	mov ecx, 5
 	mov bl, 0
 
 EraseFinalCol:
@@ -283,6 +283,11 @@ DrawMenuLoop:
 
 	; play the title screen demo of the game
 	call PlayTitleDemo
+
+	; move cursor below the banner before printing the menu options
+	mov dl, 0
+	mov dh, 12
+	call Gotoxy
 
 	; draw the menu options in yellow
 	mov eax, yellow + (black * 16)
