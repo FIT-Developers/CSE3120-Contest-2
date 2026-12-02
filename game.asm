@@ -105,11 +105,11 @@ CheckObstacleCollisions:
 	cmp eax, PLAYER_COL
 
 	; if the obstacle is not in the same column as the player then skip checking the collision
-	jne DoneWorld
+	jne CheckFlyingCollision
 
 	; if the player jumped above the obstacle, skip checking the collision
 	cmp playerRow, FLOOR_ROW - 2
-	jl DoneWorld
+	jl CheckFlyingCollision
 
 	; if the obstacle collided with the player, subtract from lives and reset the obstacle
 	sub lives, 1
@@ -117,7 +117,19 @@ CheckObstacleCollisions:
 	; reset the obstacle to the right side of the screen
 	mov obstacleCol, SCREEN_WIDTH
 
-
+CheckFlyingCollision:
+    cmp currentLevel, 2
+    jb DoneWorld
+    mov eax, flyingCol
+    cmp eax, PLAYER_COL
+    jne DoneWorld
+    cmp isCrouching, 1
+    je DoneWorld
+    cmp playerRow, FLY_ROW
+    jl DoneWorld
+    sub lives, 1
+    mov flyingCol, SCREEN_WIDTH
+	
 DoneWorld:
 	ret
 UpdateWorld ENDP
