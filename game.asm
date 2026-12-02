@@ -56,6 +56,15 @@ UpdateWorld PROC
 	; add to the score and level progress
 	add score, 10
 	inc levelProgress
+	    ; Move flying obstacles starting at level 2
+    cmp currentLevel, 2
+    jb MoveGround
+    dec flyingCol
+    cmp flyingCol, 1
+    jg MoveGround
+    mov flyingCol, SCREEN_WIDTH
+
+MoveGround:
 
 ; check if the coin is off the screen and reset it to the right side of the screen
 CheckCoinMove:
