@@ -115,8 +115,12 @@ GameOver:
 EndPrompt:
     call Crlf
     call Crlf
+    mov eax, lightGreen + (black * 16)
+    call SetTextColor
     mov edx, OFFSET retryMsg
     call WriteString
+    mov eax, lightGray + (black * 16)
+    call SetTextColor
 
 ReadChoice:
     call ReadChar
