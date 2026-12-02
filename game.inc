@@ -12,6 +12,8 @@ GRAVITY      EQU 1
 JUMP_FORCE   EQU -4
 LEVEL_GOAL   EQU 5
 TOTAL_LEVELS EQU 3
+FLY_ROW      EQU FLOOR_ROW - 3
+FLY_START    EQU SCREEN_WIDTH - 30
 
 ; -- Game states
 STATE_TITLE EQU 0
@@ -33,11 +35,12 @@ EXTERNDEF playerRow:    SDWORD,
           jumpVelocity: SDWORD,
           isJumping:    BYTE,
           isCrouching:  BYTE
-		  
+
 ; -- Collision state variables
 EXTERNDEF obstacleCol:SDWORD,
           coinCol:SDWORD,
 		  levelProgress:DWORD
+EXTERNDEF flyingCol:SDWORD
 
 
 ; -- Functions

@@ -23,6 +23,7 @@ INCLUDE game.inc
 
 	obstacleCol   SDWORD SCREEN_WIDTH
 	coinCol       SDWORD SCREEN_WIDTH - 15
+    flyingCol SDWORD FLY_START
 	levelProgress DWORD 0
     retryMsg BYTE "[R] Play Again    [ESC] Exit Game", 0
 

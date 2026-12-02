@@ -11,6 +11,7 @@ InitLevel PROC
     mov isCrouching, 0
     mov obstacleCol, SCREEN_WIDTH
     mov coinCol, SCREEN_WIDTH - 15
+    mov flyingCol, FLY_START
     mov levelProgress, 0
     ret
 InitLevel ENDP
