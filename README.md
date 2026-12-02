@@ -18,8 +18,11 @@
 
 ## Project Overview
 
-This project is a 2D platforming game developed using x86 Assembly (MASM). Gameplay is inspired by traditional Mario-style platformers and the Chrome Dinosaur game, focusing on movement, jumping, obstacles, and level progression.
+Super Pixel Run is a 2D auto-scrolling platformer developed in x86 Assembly (MASM), inspired by Mario and the Chrome Dinosaur game.
 
+Players must jump over spikes, crouch beneath flying obstacles, and collect coins while surviving three progressively faster stages.
+
+The game features three lives, score tracking, animated ASCII characters, a title menu, victory and game-over screens, and replay functionality.
 The final game will use original branding and visual assets.
 
 ## Division of Responsibilities
