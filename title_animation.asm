@@ -212,7 +212,26 @@ PrintDemoLegs:
 	inc demoCol
 	jmp DemoLoop
 
+; demo done, erase the final column of the demo hero, coin, and enemy
+DemoDone:
+	mov ecx, 4
+	mov bl, 0
 
+EraseFinalCol:
+	push ecx
+	mov dl, 81
+	mov dh, bl
+	call Gotoxy
+	mov edx, OFFSET demoBlank
+	call WriteString
+	pop ecx
+	inc bl
+	loop EraseFinalCol
+	
+	ret
+PlayTitleDemo ENDP
+
+; ---------------------------------------------------------------------------------
 
 ; show the main title menu
 showTitleMenu PROC
