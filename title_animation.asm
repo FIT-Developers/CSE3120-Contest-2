@@ -193,10 +193,24 @@ PrintDemoTorso:
 	mov dl, demoCol
 	mov dh, demoFeetRow
 	call Gotoxy
-	cmp animationTick, 5
-	jl PrintDemoLegsA
-	mov edx, OFFSET demoLegsB
+	test demoCol, 2
+	jnz DemoLegs2
+	mov edx, OFFSET demoLegsA
 	jmp PrintDemoLegs
+
+; print the demo hero legs B
+DemoLegs2:
+	mov edx, OFFSET demoLegsB
+
+; print the demo hero legs
+PrintDemoLegs:
+	call WriteString
+
+	; increments the demoCol and delay for 30 ms before looping back to the demo loop
+	mov eax, 30
+	call Delay
+	inc demoCol
+	jmp DemoLoop
 
 
 
