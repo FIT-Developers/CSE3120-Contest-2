@@ -43,20 +43,7 @@ UpdatePlayer ENDP
 
 ; scroll obstacle and coin left, check collisions, and keep track of level progress
 UpdateWorld PROC
-	; scroll the obstacle and coin left
-	dec obstacleCol
-	cmp obstacleCol, 1
-
-	; if the obstacle is off the screen, reset it to the right side of the screen
-	jg CheckCoinMove
-
-	; reset the obstacle to the right side of the screen
-	mov obstacleCol, SCREEN_WIDTH
-
-	; add to the score and level progress
-	add score, 10
-	inc levelProgress
-	    ; Move flying obstacles starting at level 2
+    ; Move flying obstacles starting at level 2
     cmp currentLevel, 2
     jb MoveGround
     dec flyingCol
@@ -65,7 +52,19 @@ UpdateWorld PROC
     mov flyingCol, SCREEN_WIDTH
 
 MoveGround:
+    ; scroll the obstacle and coin left
+    dec obstacleCol
+    cmp obstacleCol, 1
 
+    ; if the obstacle is off the screen, reset it
+    jg CheckCoinMove
+
+    mov obstacleCol, SCREEN_WIDTH
+
+    ; add to the score and level progress
+    add score, 10
+    inc levelProgress
+	
 ; check if the coin is off the screen and reset it to the right side of the screen
 CheckCoinMove:
 	; scroll the coin left, then reset it
