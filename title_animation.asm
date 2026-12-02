@@ -276,11 +276,13 @@ DrawMenuLoop:
 	call Clrscr
 
 	; -- drawing the title banner, menu options, and waiting for user input
-	; draw the ascii title banner in lightCyan
 	mov eax, lightCyan + (black * 16)
 	call SetTextColor
 	mov edx, OFFSET titleBanner
 	call WriteString
+
+	; play the title screen demo of the game
+	call PlayTitleDemo
 
 	; draw the menu options in yellow
 	mov eax, yellow + (black * 16)
