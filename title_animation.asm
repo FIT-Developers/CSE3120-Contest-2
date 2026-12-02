@@ -171,6 +171,32 @@ DrawDemoHero:
 	mov edx, OFFSET demoFace
 	call WriteString
 
+	; torso
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov dl, demoCol
+	mov dh, demoFeetRow
+	dec dh
+	call Gotoxy
+	mov edx, OFFSET demoRunBody
+	cmp demoFeetRow, 2
+	jne PrintDemoTorso
+	mov edx, OFFSET demoJmpBody
+
+; print the demo hero torso
+PrintDemoTorso:
+	call WriteString
+
+	; legs
+	mov eax, lightBlue + (black * 16)
+	call SetTextColor
+	mov dl, demoCol
+	mov dh, demoFeetRow
+	call Gotoxy
+	cmp animationTick, 5
+	jl PrintDemoLegsA
+	mov edx, OFFSET demoLegsB
+	jmp PrintDemoLegs
 
 
 
