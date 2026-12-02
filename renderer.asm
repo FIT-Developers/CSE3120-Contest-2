@@ -33,7 +33,7 @@ RenderFrame PROC
 	; -- erase the previous frame by clearing the screen
 	; erase coin row (FLOOR_ROW - 3) and obstacle row (FLOOR_ROW) without Clrscr flicker
 	mov dl, 0
-	mov dh, FLOOR_ROW - 3
+	mov dh, FLOOR_ROW - 5
 	call Gotoxy
 	mov edx, OFFSET clearLine
 	call WriteString
