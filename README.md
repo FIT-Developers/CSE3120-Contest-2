@@ -137,7 +137,6 @@ These features may be implemented if time permits after the core game is functio
 | R | Replay after victory or defeat |
 | Esc | Exit game |
 | 1 / 2 / 3 | Navigate the main menu |
-Controls are subject to change.
 
 ## Development Guidelines
 
@@ -152,14 +151,20 @@ To comply with the Contest 2 grading requirements:
 
 ## Compilation & Execution
 
-**Development environment (planned):**
-
-- Microsoft Macro Assembler (MASM)
-- x86 (32-bit) Assembly
-- Irvine32 library
+Requirements:
 - Windows
+- Microsoft Macro Assembler (32-bit MASM)
+- Irvine32 library installed in C:\Irvine
+- Visual Studio x86 Native Tools Command Prompt
 
-Compilation and execution instructions will be added once the build system is established.
+Open the x86 Native Tools Command Prompt and navigate to the repository.
+
+```cmd
+build.bat
+main.exe
+```
+
+The console must be at least 95 columns wide.
 
 ## Current Status
 
