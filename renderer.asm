@@ -15,6 +15,7 @@ INCLUDE game.inc
 
 	; -- Obstacle, coin, lives, and score
 	obstacleStr BYTE "/^\", 0
+	flyingStr   BYTE "\v/", 0
 	walkerStr   BYTE "/o\", 0
 	coinString  BYTE "(", 09Bh, ")", 0 ; renders as (¢) in windows console
 	livesLabel  BYTE "LIVES: ", 0
@@ -38,6 +39,13 @@ RenderFrame PROC
 	call Gotoxy
 	mov edx, OFFSET clearLine
 	call WriteString
+
+    ; erase the flying obstacle row
+    mov dl, 0
+    mov dh, FLY_ROW
+    call Gotoxy
+    mov edx, OFFSET clearLine
+    call WriteString
 
 	; erase the obstacle row
 	mov dl, 0
@@ -138,7 +146,16 @@ SetHUDColor:
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
-
+    cmp currentLevel, 2
+    jb DrawHero
+    mov eax, lightMagenta + (black * 16)
+    call SetTextColor
+    mov dl, BYTE PTR flyingCol
+    mov dh, FLY_ROW
+    call Gotoxy
+    mov edx, OFFSET flyingStr
+    call WriteString
+DrawHero:
 	; -- draw the player at (PLAYER_COL, playerRow - 3 .. playerRow)
 	call DrawPlayer
 

@@ -19,9 +19,11 @@ INCLUDE game.inc
 	jumpVelocity  SDWORD 0
 
 	isJumping     BYTE 0
+    isCrouching   BYTE 0
 
 	obstacleCol   SDWORD SCREEN_WIDTH
 	coinCol       SDWORD SCREEN_WIDTH - 15
+    flyingCol SDWORD FLY_START
 	levelProgress DWORD 0
     retryMsg BYTE "[R] Play Again    [ESC] Exit Game", 0
 
@@ -51,7 +53,9 @@ GameLoop:
 	cmp al, 27
 	je QuitGame
 
-    ; Allow spacebar or up arrow to jump
+    ; Check for crouching or jumping
+    cmp ah, 50h
+    je ToggleCrouch
     cmp al, ' '
     je TryJump
     cmp ah, 48h
@@ -66,6 +70,13 @@ GameLoop:
 	; set the jump state and velocity
 	mov isJumping, 1
 	mov jumpVelocity, JUMP_FORCE
+    mov isCrouching, 0
+    jmp NoKey
+
+ToggleCrouch:
+    cmp isJumping, 1
+    je NoKey
+    xor isCrouching, 1
 
 ; when no key is pressed, continue the game
 NoKey:

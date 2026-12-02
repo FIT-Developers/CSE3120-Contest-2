@@ -11,15 +11,18 @@
   ![Language](https://img.shields.io/badge/Language-x86_MASM-61D6D6?style=flat-square)
   ![Library](https://img.shields.io/badge/Library-Irvine32-FFD700?style=flat-square)
   ![Platform](https://img.shields.io/badge/Platform-Windows_Console-3B78FF?style=flat-square)
-  ![Status](https://img.shields.io/badge/Status-In_Progress-D29922?style=flat-square)
+  ![Status](https://img.shields.io/badge/Status-Feature_Complete-2EA44F?style=flat-square)
 </div>
 
 <hr>
 
 ## Project Overview
 
-This project is a 2D platforming game developed using x86 Assembly (MASM). Gameplay is inspired by traditional Mario-style platformers and the Chrome Dinosaur game, focusing on movement, jumping, obstacles, and level progression.
+Super Pixel Run is a 2D auto-scrolling platformer developed in x86 Assembly (MASM), inspired by Mario and the Chrome Dinosaur game.
 
+Players must jump over spikes, crouch beneath flying obstacles, and collect coins while surviving three progressively faster stages.
+
+The game features three lives, score tracking, animated ASCII characters, a title menu, victory and game-over screens, and replay functionality.
 The final game will use original branding and visual assets.
 
 ## Division of Responsibilities
@@ -128,17 +131,15 @@ These features may be implemented if time permits after the core game is functio
 - [ ] Power-ups
 - [ ] Final boss encounter
 
-## Proposed Controls
+## Controls
 
 | Input | Action |
 |---|---|
-| A / Left Arrow | Move left |
-| D / Right Arrow | Move right |
-| Space | Jump |
-| R | Restart level |
+| Space / Up Arrow | Jump |
+| Down Arrow | Toggle crouching |
+| R | Replay after victory or defeat |
 | Esc | Exit game |
-
-Controls are subject to change.
+| 1 / 2 / 3 | Navigate the main menu |
 
 ## Development Guidelines
 
@@ -153,18 +154,26 @@ To comply with the Contest 2 grading requirements:
 
 ## Compilation & Execution
 
-**Development environment (planned):**
-
-- Microsoft Macro Assembler (MASM)
-- x86 (32-bit) Assembly
-- Irvine32 library
+Requirements:
 - Windows
+- Microsoft Macro Assembler (32-bit MASM)
+- Irvine32 library installed in C:\Irvine
+- Visual Studio x86 Native Tools Command Prompt
 
-Compilation and execution instructions will be added once the build system is established.
+Open the x86 Native Tools Command Prompt and navigate to the repository.
+
+```cmd
+build.bat
+main.exe
+```
+
+The console must be at least 95 columns wide.
 
 ## Current Status
 
-**Early development.** Features listed above represent planned functionality unless marked complete.
+Feature complete. The game supports three stages, jumping, crouching, ground and flying hazards, scoring, and replayability.
+
+Final integration testing is underway.
 
 ## Disclaimer
 
