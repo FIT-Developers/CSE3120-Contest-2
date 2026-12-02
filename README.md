@@ -128,16 +128,15 @@ These features may be implemented if time permits after the core game is functio
 - [ ] Power-ups
 - [ ] Final boss encounter
 
-## Proposed Controls
+## Controls
 
 | Input | Action |
 |---|---|
-| A / Left Arrow | Move left |
-| D / Right Arrow | Move right |
-| Space | Jump |
-| R | Restart level |
+| Space / Up Arrow | Jump |
+| Down Arrow | Toggle crouching |
+| R | Replay after victory or defeat |
 | Esc | Exit game |
-
+| 1 / 2 / 3 | Navigate the main menu |
 Controls are subject to change.
 
 ## Development Guidelines
