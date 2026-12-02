@@ -11,7 +11,7 @@
   ![Language](https://img.shields.io/badge/Language-x86_MASM-61D6D6?style=flat-square)
   ![Library](https://img.shields.io/badge/Library-Irvine32-FFD700?style=flat-square)
   ![Platform](https://img.shields.io/badge/Platform-Windows_Console-3B78FF?style=flat-square)
-  ![Status](https://img.shields.io/badge/Status-In_Progress-D29922?style=flat-square)
+  ![Status](https://img.shields.io/badge/Status-Feature_Complete-2EA44F?style=flat-square)
 </div>
 
 <hr>
@@ -171,7 +171,9 @@ The console must be at least 95 columns wide.
 
 ## Current Status
 
-**Early development.** Features listed above represent planned functionality unless marked complete.
+Feature complete. The game supports three stages, jumping, crouching, ground and flying hazards, scoring, and replayability.
+
+Final integration testing is underway.
 
 ## Disclaimer
 
