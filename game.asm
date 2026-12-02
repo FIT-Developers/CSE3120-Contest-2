@@ -116,6 +116,8 @@ CheckObstacleCollisions:
 
 	; reset the obstacle to the right side of the screen
 	mov obstacleCol, SCREEN_WIDTH
+	mov flyingCol, FLY_START
+	jmp DoneWorld
 
 CheckFlyingCollision:
     cmp currentLevel, 2
@@ -128,8 +130,7 @@ CheckFlyingCollision:
     cmp playerRow, FLY_ROW
     jl DoneWorld
     sub lives, 1
-    mov flyingCol, SCREEN_WIDTH
-	
+
 DoneWorld:
 	ret
 UpdateWorld ENDP
