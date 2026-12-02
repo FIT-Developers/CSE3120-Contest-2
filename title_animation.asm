@@ -10,7 +10,8 @@ Beep PROTO dwFreq: DWORD,
 
 .data
 	; 3D ascii banner
-	titleBanner BYTE " ========================================================================================", 0Dh, 0Ah
+	titleBanner BYTE 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah ; 4 blank lines for spacing so the hero can run across the screen
+	            BYTE " ========================================================================================", 0Dh, 0Ah
 	            BYTE "   ____  _   _ ____  _____ ____    ____ _____  _______ _       ____  _   _ _   _         ", 0Dh, 0Ah
 	            BYTE "  / ___|| | | |  _ \| ____|  _ \  |  _ \_ _\ \/ / ____| |     |  _ \| | | | \ | |        ", 0Dh, 0Ah
 	            BYTE "  \___ \| | | | |_) |  _| | |_) | | |_) | | \  /|  _| | |     | |_) | | | |  \| |        ", 0Dh, 0Ah
@@ -44,6 +45,21 @@ Beep PROTO dwFreq: DWORD,
 	sizeWarnMsg BYTE " [!] Console window is too narrow for the 3D banner!", 0Dh, 0Ah
 	            BYTE "     Please maximize your terminal window (at least 95 columns wide),", 0Dh, 0Ah
 	            BYTE "     then press any key to re-check...", 0
+
+	; title screen game demo & state animation variables
+	demoCap     BYTE " [S] ", 0
+	demoFace    BYTE " ('> ", 0
+	demoRunBody BYTE " /|\ ", 0
+	demoJmpBody BYTE " \o/ ", 0
+	demoLegsA   BYTE " / \ ", 0
+	demoLegsB   BYTE " | | ", 0
+	demoBlank   BYTE "     ", 0
+	demoCoin    BYTE "(", 09Bh, ")", 0
+	demoEnemy   BYTE "/o\", 0
+	demoCol     BYTE 2
+	demoFeetRow BYTE 3
+	coinTaken   BYTE 0
+	enemyDead   BYTE 0
 
 .code
 
