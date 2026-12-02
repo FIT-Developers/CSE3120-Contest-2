@@ -43,6 +43,9 @@ EXTERNDEF obstacleCol:SDWORD,
 ; rendering and game loop functions
 RenderFrame PROTO
 
+; draw the player
+DrawPlayer PROTO
+
 ; update functions
 UpdatePlayer PROTO
 

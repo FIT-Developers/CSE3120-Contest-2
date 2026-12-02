@@ -31,6 +31,8 @@ INCLUDE game.inc
 main PROC
 	call Clrscr
 
+    call ShowTitleMenu
+
     call ResetGame
 
 ; loop to handle game states
