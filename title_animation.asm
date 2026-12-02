@@ -68,11 +68,17 @@ PlayTitleDemo PROC
 	mov demoCol, 2
 	mov coinTaken, 0
 	mov enemyDead, 0
+
+; loop to run the demo until the player reaches the right side of the screen
 DemoLoop:
 	cmp demoCol, 81
 	ja DemoDone
+
+	; erases previous hero column (rows 0 thru 3)
 	mov ecx, 4
 	mov bl, 0
+
+; erases the previous hero column (rows 0 thru 3)
 EraseDemoCol:
 	push ecx
 	mov dl, demoCol
@@ -84,6 +90,29 @@ EraseDemoCol:
 	pop ecx
 	inc bl
 	loop EraseDemoCol
+
+	; draw floating coin at col 34, row 1 (until collected)
+	cmp coinTaken, 1
+	je DrawDemoEnemy
+	mov eax, yellow + (black * 16)
+	call SetTextColor
+	mov dl, 34
+	mov dh, 1
+	call Gotoxy
+	mov edx, OFFSET demoCoin
+	call WriteString
+
+; draw walker enemy at col 60, row 3 (until stomped)
+DrawDemoEnemy:
+	cmp enemyDead, 1
+	je GetHeroHeight
+	mov eax, brown + (black * 16)
+	call SetTextColor
+	mov dl, 60
+	mov dh, 3
+	call Gotoxy
+	mov edx, OFFSET demoEnemy
+	call WriteString
 
 ; show the main title menu
 showTitleMenu PROC
