@@ -1,9 +1,29 @@
-﻿# 2D Mario — Assembly Platformer
-*Working title — subject to change*
+<div align="center">
 
-CSE3120 — Contest 2
+```yaml
+===================================================================================
+ ____  _   _ ____  _____ ____      ____ _____  _______ _         ____  _   _ _   _ 
+/ ___|| | | |  _ \| ____|  _ \    |  _ \_ _\ \/ / ____| |       |  _ \| | | | \ | |
+\___ \| | | | |_) |  _| | |_) |   | |_) | | \  /|  _| | |       | |_) | | | |  \| |
+ ___) | |_| |  __/| |___|  _ <    |  __/| | /  \| |___| |___    |  _ <| |_| | |\  |
+|____/ \___/|_|   |_____|_| \_\   |_|  |___/_/\_\_____|_____|   |_| \_\\___/|_| \_|
+===================================================================================
+```
+</div>
 
-**Developers:** Michael Woodyard & Kelsey Hahn
+<hr>
+
+<div align="center">
+  <h3>CSE3120 — Contest 2</h3>
+  <p><strong>Developers:</strong> Michael Woodyard &amp; Kelsey Hahn</p>
+
+  ![Language](https://img.shields.io/badge/Language-x86_MASM-61D6D6?style=flat-square)
+  ![Library](https://img.shields.io/badge/Library-Irvine32-FFD700?style=flat-square)
+  ![Platform](https://img.shields.io/badge/Platform-Windows_Console-3B78FF?style=flat-square)
+  ![Status](https://img.shields.io/badge/Status-In_Progress-D29922?style=flat-square)
+</div>
+
+<hr>
 
 ## Project Overview
 
@@ -28,11 +48,10 @@ The final game will use original branding and visual assets.
 ### Michael — Frontend & Presentation
 
 - Game rendering
-- Title screen
+- Title screen and How-To-Play menu
 - Character and environment visuals
-- Animations
-- User interface and HUD
-- World map presentation, if implemented
+- Title attract-mode and player animations
+- User interface and color-coded HUD
 - Overall visual design
 
 ### Shared Responsibilities
@@ -44,7 +63,7 @@ The final game will use original branding and visual assets.
 - Class demonstration
 
 
-## Proposed File Structure
+## File Structure
 
 | File | Purpose |
 |---|---|
@@ -53,6 +72,7 @@ The final game will use original branding and visual assets.
 | `levels.asm` | Level layouts and progression |
 | `game.inc` | Shared constants and procedure declarations |
 | `renderer.asm` | Visual rendering and user interface |
+| `player_animation.asm` | 4-row colored hero sprite rendering and running/jumping animation frames |
 | `title_animation.asm` | Introduction and title animations |
 | `build.bat` | Compilation and linking script |
 | `README.md` | Project documentation |
