@@ -50,4 +50,26 @@ DrawPlayer PROC
 	call Gotoxy
 	cmp isJumping, 1
 	je DrawJumpBody
-	
+	mov edx, OFFSET heroRunBody
+	jmp PrintBody
+
+; draw the player jumping
+DrawJumpBody:
+	mov edx, OFFSET heroJumpBody
+
+; print the player
+PrintBody:
+	call WriteString
+
+	; draw the overalls/legs at row = playerRow in lightBlue
+	mov eax, lightBlue + (black * 16)
+	call SetTextColor
+	mov dl, PLAYER_COL
+	mov dh, BYTE PTR playerRow
+	call Gotoxy
+	cmp isJumping, 1
+	je DrawJumpLegs
+	cmp animationTick, 4
+	jl DrawLegsA
+	mov edx, OFFSET heroLegsB
+	jmp PrintLegs
