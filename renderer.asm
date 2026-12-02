@@ -93,24 +93,27 @@ ErasePlayerLoop:
 	je SetLivesColor
 	mov eax, lightRed + (black * 16)
 
-	; draw the number of lives
+; set the lives and score color and draw the HUD
+SetLivesColor:
+	call SetTextColor
 	mov edx, OFFSET livesLabel
 	call WriteString
 	mov eax, lives
 	call WriteDec
 
-	; draw the score
+	mov eax, yellow + (black * 16)
+	call SetTextColor
 	mov edx, OFFSET scoreLabel
 	call WriteString
 	mov eax, score
 	call WriteDec
 
-	; draw the current level
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
 	mov edx, OFFSET levelLabel
 	call WriteString
 	mov eax, currentLevel
 	call WriteDec
-
 
 	; -- draw obstacles and coins
 
