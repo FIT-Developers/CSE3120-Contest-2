@@ -92,8 +92,6 @@ NoKey:
     cmp gameState, STATE_WIN
     jne DrawFrame
     call AdvanceLevel
-    cmp gameState, STATE_WIN
-    je GameVictory
 
 DrawFrame:
     ; render the current frame
@@ -102,9 +100,14 @@ DrawFrame:
 	; Increase game speed as the level increases
     mov eax, currentLevel
     dec eax
-    imul eax, 10
+    imul eax, 8
     mov ebx, 50
     sub ebx, eax
+    cmp ebx, 15
+    jge ApplyDelay
+    mov ebx, 15
+
+ApplyDelay:
     mov eax, ebx
     call Delay
 
