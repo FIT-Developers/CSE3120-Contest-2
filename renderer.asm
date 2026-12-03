@@ -198,6 +198,27 @@ DrawHero:
 
 	ret
 RenderFrame ENDP
+
+; shows the banners for the current stage the player is on
+ShowStageBanner PROC
+	call Clrscr
+	mov eax, lightMagenta + (black * 16)
+	call SetTextColor
+	mov dl, 12
+	mov dh, 10
+	call Gotoxy
+	mov edx, OFFSET stage2Banner
+	cmp currentLevel, 2
+	je PrintStageMsg
+	mov eax, lightRed + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET stage3Banner
+
+; prints the stage message with two beeps
+PrintStageMsg:
+
+ShowStageBanner ENDP
+
 ShowGameOver PROC
     call Clrscr
 
