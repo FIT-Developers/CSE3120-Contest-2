@@ -144,6 +144,31 @@ CheckFlyingCollision:
     mov flyingCol, FLY_START
     jmp DoneWorld
 
+; check for collisions with walker enemies
+CheckWalkerCollision:
+	mov eax, walkerCol
+	cmp eax, PLAYER_COL
+	jl DoneWorld
+	cmp eax, PLAYER_COL + 2
+	jg DoneWorld
+
+	; if player is airborne (jumping/falling onto walker), stomp it
+	cmp playerRow, FLOOR_ROW
+	jl StompWalker
+
+	; otherwise player ran into walker on the ground
+	sub lives, 1
+	INVOKE Beep, 180, 40
+	mov walkerCol, WALKER_START
+	jmp DoneWorld
+
+StompWalker:
+	add score, 30
+	mov isJumping, 1
+	mov jumpVelocity, -3
+	INVOKE Beep, 330, 25
+	mov walkerCol, WALKER_START
+
 DoneWorld:
 	ret
 UpdateWorld ENDP
