@@ -30,17 +30,16 @@ CheckLevelComplete ENDP
 
 ; Advance to the next level or finish the game
 AdvanceLevel PROC
-    cmp currentLevel, TOTAL_LEVELS
-    jae FinalVictory
     inc currentLevel
     call InitLevel
     call ShowStageBanner
     call Clrscr
     mov gameState, STATE_PLAY
-FinalVictory:
     ret
 AdvanceLevel ENDP
+
 ResetGame PROC
+    call Randomize
     mov currentLevel, 1
     mov score, 0
     mov lives, 3
