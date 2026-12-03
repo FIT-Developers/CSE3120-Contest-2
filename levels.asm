@@ -13,6 +13,7 @@ InitLevel PROC
     mov coinCol, SCREEN_WIDTH - 15
     mov coinRow, FLOOR_ROW - 5
     mov flyingCol, FLY_START
+    mov walkerCol, WALKER_START
     mov levelProgress, 0
     ret
 InitLevel ENDP

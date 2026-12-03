@@ -26,6 +26,7 @@ INCLUDE game.inc
 	coinCol       SDWORD SCREEN_WIDTH - 15
     coinRow       SDWORD FLOOR_ROW - 5
     flyingCol     SDWORD FLY_START
+    walkerCol     SDWORD WALKER_START
 	levelProgress DWORD 0
     retryMsg      BYTE "[R] Play Again    [ESC] Exit Game", 0
 
