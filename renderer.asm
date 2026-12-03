@@ -6,8 +6,12 @@ INCLUDE game.inc
 
 
 .data
-	; -- Ground
-	groundString BYTE "===========================================================================", 0
+	; -- Alternating ground strings, HUD progress strings
+	groundStringA BYTE "===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===", 0
+	groundStringB BYTE "==^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^===^====", 0
+	groundTick    BYTE 0
+	progOpen      BYTE "  [", 0
+	progClose     BYTE "]", 0
 
 	; -- Clearing line to erase previous frame
 	clearLine    BYTE "                                                                           ", 0
@@ -77,15 +81,20 @@ ErasePlayerLoop:
 	inc bl
 	loop ErasePlayerLoop
 
-	; -- draw the ground in lightGreen
+	; -- draw animated scrolling ground in lightGreen
+	inc groundTick
 	mov eax, lightGreen + (black * 16)
 	call SetTextColor
 	mov dl, 0
 	mov dh, FLOOR_ROW + 1
 	call Gotoxy
-	mov edx, OFFSET groundString
-	call WriteString
+	mov edx, OFFSET groundStringA
+	test groundTick, 1
+	jz DrawGroundLine
+	mov edx, OFFSET groundStringB
 
+DrawGroundLine:
+	call WriteString
 
 	; -- draw the HUD with lives and score at the top left of the screen
 
