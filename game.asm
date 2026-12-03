@@ -58,15 +58,13 @@ MoveFlying:
 MoveWalker:
     dec walkerCol
     cmp walkerCol, 1
-    jg CheckWalkerGap
+    jg MoveGround
     mov eax, 20
     call RandomRange
     add eax, SCREEN_WIDTH + 40
     mov walkerCol, eax
 
-CheckWalkerGap:
-    ; keep walker at least 18 columns away from the ground spike
-    mov eax, walkerCol
+    ; only enforce minimum gap at spawn so the on-screen walkers never vanish
     sub eax, obstacleCol
     cmp eax, -18
     jl MoveGround
@@ -176,9 +174,7 @@ CheckFlyingCollision:
     jl CheckWalkerCollision
     sub lives, 1
     INVOKE Beep, 180, 40
-    mov obstacleCol, SCREEN_WIDTH
 	mov flyingCol, FLY_START
-	mov walkerCol, WALKER_START
     jmp DoneWorld
 
 ; check for collisions with walker enemies
@@ -198,8 +194,6 @@ CheckWalkerCollision:
     ; otherwise player ran into walker on the ground
     sub lives, 1
     INVOKE Beep, 180, 40
-    mov obstacleCol, SCREEN_WIDTH
-	mov flyingCol, FLY_START
 	mov walkerCol, WALKER_START
     jmp DoneWorld
 
