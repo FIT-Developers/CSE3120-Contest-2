@@ -14,7 +14,7 @@ INCLUDE game.inc
 	progClose     BYTE "]", 0
 
 	; -- Clearing line to erase previous frame
-	clearLine    BYTE "                                                                           ", 0
+	clearLine    BYTE "                                                                                     ", 0
 	blankPlayer  BYTE "     ", 0 ; used to erase the player when jumping
 
 	; -- Obstacle, coin, lives, and score

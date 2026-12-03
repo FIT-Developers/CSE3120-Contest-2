@@ -79,7 +79,7 @@ CheckCoinMove:
 	jg CheckCoinCollisions
 
 	; randomized spawning of the coin
-	mov eax, 25
+	mov eax, 18
 	call RandomRange
 	add eax, SCREEN_WIDTH - 20
 	mov coinCol, eax
@@ -111,7 +111,7 @@ CheckCoinCollisions:
 	INVOKE Beep, 988, 20
 	INVOKE Beep, 1319, 25
 
-	mov eax, 25
+	mov eax, 18
 	call RandomRange
 	add eax, SCREEN_WIDTH - 20
 	mov coinCol, eax
