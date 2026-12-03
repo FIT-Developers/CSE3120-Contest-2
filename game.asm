@@ -45,19 +45,34 @@ UpdateWorld PROC
     ; Move flying and walker enemies starting at level 2
     cmp currentLevel, 2
     jb MoveGround
+
+MoveFlying:
     dec flyingCol
     cmp flyingCol, 1
     jg MoveWalker
-    mov flyingCol, SCREEN_WIDTH
+    mov eax, 20
+    call RandomRange
+    add eax, SCREEN_WIDTH + 25
+    mov flyingCol, eax
 
 MoveWalker:
-	dec walkerCol
-	cmp walkerCol, 1
-	jg MoveGround
-	mov eax, 20
-	call RandomRange
-	add eax, SCREEN_WIDTH + 5
-	mov walkerCol, eax
+    dec walkerCol
+    cmp walkerCol, 1
+    jg CheckWalkerGap
+    mov eax, 20
+    call RandomRange
+    add eax, SCREEN_WIDTH + 40
+    mov walkerCol, eax
+
+CheckWalkerGap:
+    ; keep walker at least 18 columns away from the ground spike
+    mov eax, walkerCol
+    sub eax, obstacleCol
+    cmp eax, -18
+    jl MoveGround
+    cmp eax, 18
+    jg MoveGround
+    add walkerCol, 24
 
 MoveGround:
     ; scroll the obstacle left
@@ -161,7 +176,9 @@ CheckFlyingCollision:
     jl CheckWalkerCollision
     sub lives, 1
     INVOKE Beep, 180, 40
-    mov flyingCol, FLY_START
+    mov obstacleCol, SCREEN_WIDTH
+	mov flyingCol, FLY_START
+	mov walkerCol, WALKER_START
     jmp DoneWorld
 
 ; check for collisions with walker enemies
@@ -181,7 +198,9 @@ CheckWalkerCollision:
     ; otherwise player ran into walker on the ground
     sub lives, 1
     INVOKE Beep, 180, 40
-    mov walkerCol, WALKER_START
+    mov obstacleCol, SCREEN_WIDTH
+	mov flyingCol, FLY_START
+	mov walkerCol, WALKER_START
     jmp DoneWorld
 
 StompWalker:

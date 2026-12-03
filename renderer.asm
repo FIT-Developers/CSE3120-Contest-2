@@ -183,7 +183,9 @@ PrintProgChar:
 	cmp currentLevel, 2
 	jb DrawHero
 
-	; draw the flying enemy
+	; draw the flying enemy only once it enters the 70 column track
+	cmp flyingCol, SCREEN_WIDTH
+	jg CheckDrawWalker
     mov eax, lightMagenta + (black * 16)
     call SetTextColor
     mov dl, BYTE PTR flyingCol
@@ -192,7 +194,10 @@ PrintProgChar:
     mov edx, OFFSET flyingStr
     call WriteString
 
-    ; draw stompable walker enemy in brown on FLOOR_ROW
+CheckDrawWalker:
+    ; draw stompable walker enemy only once it enters the 70 column track
+	cmp walkerCol, SCREEN_WIDTH
+	jg DrawHero
     mov eax, brown + (black * 16)
     call SetTextColor
     mov dl, BYTE PTR walkerCol
