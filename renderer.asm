@@ -34,8 +34,9 @@ INCLUDE game.inc
 	; best score, new best score message, and stage 2 + 3 banners
 	bestScoreLabel  BYTE "Best Score:  ", 0
 	newBestMsg      BYTE "  ** NEW HIGH SCORE! **", 0
-	stage2Banner    BYTE "========== STAGE 2: WATCH THE SKIES! (\v/) ==========", 0
-	stage3Banner    BYTE "========== STAGE 3: MAXIMUM SPEED! ==========", 0
+	stage2Banner    BYTE "========== STAGE 2: WATCH THE SKIES & WALKERS! ==========", 0
+	stageEndBanner  BYTE "========== STAGE ", 0
+	stageEndSuffix  BYTE ": ENDLESS RUN! ==========", 0
 
 .code
 
@@ -43,9 +44,9 @@ INCLUDE game.inc
 RenderFrame PROC
 
 	; -- erase the previous frame by clearing the screen
-	; erase coin row (FLOOR_ROW - 3) and obstacle row (FLOOR_ROW) without Clrscr flicker
+	; erase coin row
 	mov dl, 0
-	mov dh, FLOOR_ROW - 5
+	mov dh, BYTE PTR coinRow
 	call Gotoxy
 	mov edx, OFFSET clearLine
 	call WriteString
@@ -175,20 +176,16 @@ PrintProgChar:
 	mov edx, OFFSET obstacleStr
 	call WriteString
 
-	; draw floating gold coin in yellow at (coinCol, FLOOR_ROW - 5)
+	; draw floating gold coin in yellow
 	mov eax, yellow + (black * 16)
 	call SetTextColor
 	mov dl, BYTE PTR coinCol
-	mov dh, FLOOR_ROW - 5
+	mov dh, BYTE PTR coinRow
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
-    cmp currentLevel, 2
-    jb DrawHero
 
 	; draw the flying enemy
-	cmp currentLevel, 2
-    jb DrawHero
     mov eax, lightMagenta + (black * 16)
     call SetTextColor
     mov dl, BYTE PTR flyingCol
@@ -215,27 +212,34 @@ RenderFrame ENDP
 ; shows the banners for the current stage the player is on
 ShowStageBanner PROC
 	call Clrscr
-	mov eax, lightMagenta + (black * 16)
-	call SetTextColor
 	mov dl, 12
 	mov dh, 10
 	call Gotoxy
-	mov edx, OFFSET stage2Banner
 	cmp currentLevel, 2
-	je PrintStageMsg
+	jne EndlessBanner
+
+	mov eax, lightMagenta + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET stage2Banner
+	call WriteString
+	jmp PlayBannerBeep
+
+EndlessBanner:
 	mov eax, lightRed + (black * 16)
 	call SetTextColor
-	mov edx, OFFSET stage3Banner
-
-; prints the stage message with two beeps
-PrintStageMsg:
+	mov edx, OFFSET stageEndBanner
 	call WriteString
+	mov eax, currentLevel
+	call WriteDec
+	mov edx, OFFSET stageEndSuffix
+	call WriteString
+
+PlayBannerBeep:
 	INVOKE Beep, 587, 80
 	INVOKE Beep, 784, 120
 	mov eax, 1000
 	call Delay
 	ret
-
 ShowStageBanner ENDP
 
 ShowGameOver PROC

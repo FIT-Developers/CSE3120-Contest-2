@@ -54,7 +54,7 @@ UpdateWorld PROC
 MoveWalker:
 	dec walkerCol
 	cmp walkerCol, 1
-	jg MoveGround
+	jg MoveWalker
 	mov walkerCol, SCREEN_WIDTH
 
 MoveGround:
@@ -96,7 +96,10 @@ CheckCoinMove:
 	mov coinCol, eax
 	mov eax, 2
 	call RandomRange
-	FLOOR_ROW - 5
+	mov coinRow, FLOOR_ROW - 5
+	test eax, 1
+	jz DoneCoinSpawn
+	mov coinRow, FLOOR_ROW - 2
 
 ; check for coin collisions with the player
 CheckCoinCollisions:
@@ -127,7 +130,11 @@ CheckCoinCollisions:
 	mov coinCol, eax
 	mov eax, 2
 	call RandomRange
-	FLOOR_ROW - 5
+	mov coinRow, FLOOR_ROW - 5
+	test eax, 1
+	jz DoneCoinSpawn
+	mov coinRow, FLOOR_ROW - 2
+DoneCoinSpawn:
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
