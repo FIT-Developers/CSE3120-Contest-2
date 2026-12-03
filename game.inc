@@ -17,7 +17,7 @@ FLY_START    EQU SCREEN_WIDTH - 30
 
 ; -- win32 console audio
 Beep PROTO dwFreq:DWORD, dwDuration:DWORD
-GetAsyncKeyState PROTO vKeyDWORD
+GetAsyncKeyState PROTO vKey:DWORD
 
 ; -- Game states
 STATE_TITLE EQU 0
@@ -48,6 +48,12 @@ EXTERNDEF obstacleCol:SDWORD,
 
 ; -- Flying enemy state variables
 EXTERNDEF flyingCol:SDWORD
+
+; -- Varying coin heights variables
+EXTERNDEF obstacleCol:SDWORD,
+          coinCol:SDWORD,
+          coinRow:SDWORD,
+          levelProgress:DWORD
 
 
 ; -- Functions
