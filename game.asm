@@ -54,7 +54,7 @@ MoveWalker:
 	dec walkerCol
 	cmp walkerCol, 1
 	jg MoveGround
-	mov walkerCol, SCREEN_WIDTH
+	mov walkerCol, SCREEN_WIDTH - 20
 
 MoveGround:
     ; scroll the obstacle left
@@ -164,20 +164,22 @@ CheckFlyingCollision:
 ; check for collisions with walker enemies
 CheckWalkerCollision:
 	mov eax, walkerCol
-	cmp eax, PLAYER_COL
-	jl DoneWorld
-	cmp eax, PLAYER_COL + 2
-	jg DoneWorld
+    cmp eax, PLAYER_COL - 2
+    jl DoneWorld
+    cmp eax, PLAYER_COL + 4
+    jg DoneWorld
 
-	; if player is airborne (jumping/falling onto walker), stomp it
-	cmp playerRow, FLOOR_ROW
-	jl StompWalker
+    ; if player is airborne (jumping/falling onto walker), stomp it
+    cmp isJumping, 1
+    je StompWalker
+    cmp playerRow, FLOOR_ROW
+    jl StompWalker
 
-	; otherwise player ran into walker on the ground
-	sub lives, 1
-	INVOKE Beep, 180, 40
-	mov walkerCol, WALKER_START
-	jmp DoneWorld
+    ; otherwise player ran into walker on the ground
+    sub lives, 1
+    INVOKE Beep, 180, 40
+    mov walkerCol, WALKER_START
+    jmp DoneWorld
 
 StompWalker:
 	add score, 30
