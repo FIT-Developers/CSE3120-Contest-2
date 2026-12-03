@@ -48,7 +48,7 @@ UpdateWorld PROC
     jb MoveGround
     dec flyingCol
     cmp flyingCol, 1
-    jg MoveGround
+    jg MoveWalker
     mov flyingCol, SCREEN_WIDTH
 
 MoveWalker:
@@ -64,8 +64,13 @@ MoveGround:
 
     ; if the obstacle is off the screen, reset it
     jg CheckCoinMove
-
     mov obstacleCol, SCREEN_WIDTH
+
+	; changes the spacing of spikes
+	mov eax, 20
+	call RandomRange
+	add eax, SCREEN_WIDTH - 10
+	mov obstacleCol, eax
 
     ; add to the score and level progress
     add score, 10
@@ -83,6 +88,15 @@ CheckCoinMove:
 	; reset the coin to the right side of the screen
 	mov coinCol, SCREEN_WIDTH - 15
 	xor coinRow, 7
+
+	; randomized spawning of the coin
+	mov eax, 25
+	call RandomRange
+	add eax, SCREEN_WIDTH - 20
+	mov coinCol, eax
+	mov eax, 2
+	call RandomRange
+	FLOOR_ROW - 5
 
 ; check for coin collisions with the player
 CheckCoinCollisions:
@@ -105,6 +119,15 @@ CheckCoinCollisions:
 	INVOKE Beep, 1319, 25
 	mov coinCol, SCREEN_WIDTH - 15
 	xor coinRow, 7
+
+	; randomized spawning of the coin
+	mov eax, 25
+	call RandomRange
+	add eax, SCREEN_WIDTH - 20
+	mov coinCol, eax
+	mov eax, 2
+	call RandomRange
+	FLOOR_ROW - 5
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
