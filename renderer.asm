@@ -164,8 +164,30 @@ SetHUDColor:
     call Gotoxy
     mov edx, OFFSET flyingStr
     call WriteString
+
+	; stage progress bar [#####]
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET progOpen
+	call WriteString
+	mov ecx, LEVEL_GOAL
+	mov ebx, 0
+
+; -- progress bar loop
+DrawProgLoop:
+	mov al, '#'
+	cmp ebx, levelProgress
+	jb PrintProgChar
+	mov al, '-'
+
+PrintProgChar:
+	call WriteChar
+	inc ebx
+	loop DrawProgLoop
+	mov edx, OFFSET progClose
+	call WriteString
+
 DrawHero:
-	; -- draw the player at (PLAYER_COL, playerRow - 3 .. playerRow)
 	call DrawPlayer
 
 	ret
