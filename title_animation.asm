@@ -41,8 +41,8 @@ INCLUDE game.inc
 			  BYTE "   Press any key to return to the Main Menu...", 0
 		  
 	; warning message for console window size
-	sizeWarnMsg BYTE " [!] Console window is too narrow for the 3D banner!", 0Dh, 0Ah
-	            BYTE "     Please maximize your terminal window (at least 95 columns wide),", 0Dh, 0Ah
+	sizeWarnMsg BYTE " [!] Console window is too small for Super Pixel Run!", 0Dh, 0Ah
+	            BYTE "     Please maximize your terminal window (at least 95 cols x 25 rows),", 0Dh, 0Ah
 	            BYTE "     then press any key to re-check...", 0
 
 	; title screen game demo & state animation variables
@@ -242,11 +242,12 @@ CheckWindowSize:
 	; returns AX = rows (height), DX = columns (width)
 	call GetMaxXY
 	cmp dx, 95
-
-	; if console window is wide enough, jump to play the startup chime
+	jb WindowTooSmall
+	cmp ax, 25
 	jae PlayStartupChime
 
-	; warn user in lightRed if console window is narrower than 95 columns
+WindowTooSmall:
+	; warn user in lightRed if console window is smaller than 95x25
 	mov eax, lightRed + (black * 16)
 	call SetTextColor
 	mov edx, OFFSET sizeWarnMsg
