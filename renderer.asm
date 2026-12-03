@@ -31,6 +31,12 @@ INCLUDE game.inc
 	finalScoreLabel BYTE "Final Score: ", 0
 	finalLevelLabel BYTE "Level Reached: ", 0
 
+	; best score, new best score message, and stage 2 + 3 banners
+	bestScoreLabel  BYTE "Best Score:  ", 0
+	newBestMsg      BYTE "  ** NEW HIGH SCORE! **", 0
+	stage2Banner    BYTE "========== STAGE 2: WATCH THE SKIES! (\v/) ==========", 0
+	stage3Banner    BYTE "========== STAGE 3: MAXIMUM SPEED! ==========", 0
+
 .code
 
 ; render the game frame
