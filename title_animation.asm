@@ -37,7 +37,7 @@ INCLUDE game.inc
 			  BYTE "     Spikes  (/^\): Jump over for +10 points", 0Dh, 0Ah
 			  BYTE "     Walkers (/o\): Jump on top to stomp for +30 points (Stage 2+)", 0Dh, 0Ah
 			  BYTE "     Birds   (\v/): Hold DOWN to crouch or jump above (Stage 2+)", 0Dh, 0Ah, 0Dh, 0Ah
-			  BYTE "   Pass 5 spikes per stage. Complete 3 stages to win!", 0Dh, 0Ah
+			  BYTE "   Pass 5 spikes per stage to advance through endless stages!", 0Dh, 0Ah
 			  BYTE "   Press any key to return to the Main Menu...", 0
 		  
 	; warning message for console window size

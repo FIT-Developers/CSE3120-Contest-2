@@ -31,7 +31,7 @@ INCLUDE game.inc
 	finalScoreLabel BYTE "Final Score: ", 0
 	finalLevelLabel BYTE "Level Reached: ", 0
 
-	; best score, new best score message, and stage 2 + 3 banners
+	; best score, new best score message, and stage 2 + endless banners
 	bestScoreLabel  BYTE "Best Score:  ", 0
 	newBestMsg      BYTE "  ** NEW HIGH SCORE! **", 0
 	stage2Banner    BYTE "========== STAGE 2: WATCH THE SKIES & WALKERS! ==========", 0
@@ -43,10 +43,15 @@ INCLUDE game.inc
 ; render the game frame
 RenderFrame PROC
 
-	; -- erase the previous frame by clearing the screen
-	; erase coin row
+	; -- erase both possible coin rows so height swaps leave no ghost trails
 	mov dl, 0
-	mov dh, BYTE PTR coinRow
+	mov dh, FLOOR_ROW - 5
+	call Gotoxy
+	mov edx, OFFSET clearLine
+	call WriteString
+
+	mov dl, 0
+	mov dh, FLOOR_ROW - 2
 	call Gotoxy
 	mov edx, OFFSET clearLine
 	call WriteString
@@ -71,20 +76,13 @@ RenderFrame PROC
 
 ; loop to erase the player's column
 ErasePlayerLoop:
-	; set the cursor position to the current row and player column
 	push ecx
 	mov dl, PLAYER_COL
 	mov dh, bl
 	call Gotoxy
-
-	; write the blank player string to erase the player at the current row
 	mov edx, OFFSET blankPlayer
 	call WriteString
-
-	; pop ecx to restore the loop counter and increment the row
 	pop ecx
-
-	; increment the row to erase the next row of the player
 	inc bl
 	loop ErasePlayerLoop
 
@@ -104,8 +102,6 @@ DrawGroundLine:
 	call WriteString
 
 	; -- draw the HUD with lives and score at the top left of the screen
-
-	; set x and y coordinates to the top left corner of the screen
 	mov dl, 0
 	mov dh, 0
 	call Gotoxy
@@ -118,7 +114,6 @@ DrawGroundLine:
 	je SetHUDColor
 	mov eax, lightRed + (black * 16)
 
-; sets the color for lives, score, and level in the HUD
 SetHUDColor:
 	; lives
 	call SetTextColor
@@ -151,7 +146,6 @@ SetHUDColor:
 	mov ecx, LEVEL_GOAL
 	mov ebx, 0
 
-; -- progress bar loop
 DrawProgLoop:
 	mov al, '#'
 	cmp ebx, levelProgress
@@ -176,7 +170,7 @@ PrintProgChar:
 	mov edx, OFFSET obstacleStr
 	call WriteString
 
-	; draw floating gold coin in yellow
+	; draw floating gold coin in yellow at (coinCol, coinRow)
 	mov eax, yellow + (black * 16)
 	call SetTextColor
 	mov dl, BYTE PTR coinCol
@@ -184,6 +178,10 @@ PrintProgChar:
 	call Gotoxy
 	mov edx, OFFSET coinString
 	call WriteString
+
+	; only draw flying birds and walkers starting at Stage 2
+	cmp currentLevel, 2
+	jb DrawHero
 
 	; draw the flying enemy
     mov eax, lightMagenta + (black * 16)

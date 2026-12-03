@@ -32,7 +32,6 @@ UpdatePlayer PROC
 	mov jumpVelocity, 0
 	mov isJumping, 0
 
-
 DonePlayer:
 	ret
 UpdatePlayer ENDP
@@ -43,7 +42,7 @@ UpdatePlayer ENDP
 
 ; scroll obstacle and coin left, check collisions, and keep track of level progress
 UpdateWorld PROC
-    ; Move flying obstacles starting at level 2
+    ; Move flying and walker enemies starting at level 2
     cmp currentLevel, 2
     jb MoveGround
     dec flyingCol
@@ -54,19 +53,16 @@ UpdateWorld PROC
 MoveWalker:
 	dec walkerCol
 	cmp walkerCol, 1
-	jg MoveWalker
+	jg MoveGround
 	mov walkerCol, SCREEN_WIDTH
 
 MoveGround:
-    ; scroll the obstacle and coin left
+    ; scroll the obstacle left
     dec obstacleCol
     cmp obstacleCol, 1
 
-    ; if the obstacle is off the screen, reset it
+    ; if the obstacle is off the screen, reset it with random spacing
     jg CheckCoinMove
-    mov obstacleCol, SCREEN_WIDTH
-
-	; changes the spacing of spikes
 	mov eax, 20
 	call RandomRange
 	add eax, SCREEN_WIDTH - 10
@@ -78,16 +74,9 @@ MoveGround:
 	
 ; check if the coin is off the screen and reset it to the right side of the screen
 CheckCoinMove:
-	; scroll the coin left, then reset it
 	dec coinCol
 	cmp coinCol, 1
-
-	; check if the coin collided with the player and update the score
 	jg CheckCoinCollisions
-
-	; reset the coin to the right side of the screen
-	mov coinCol, SCREEN_WIDTH - 15
-	xor coinRow, 7
 
 	; randomized spawning of the coin
 	mov eax, 25
@@ -100,6 +89,7 @@ CheckCoinMove:
 	test eax, 1
 	jz DoneCoinSpawn
 	mov coinRow, FLOOR_ROW - 2
+DoneCoinSpawn:
 
 ; check for coin collisions with the player
 CheckCoinCollisions:
@@ -116,14 +106,11 @@ CheckCoinCollisions:
 	cmp eax, playerRow
 	jl CheckObstacleCollisions
 
-	; coin collected: add score, play chime, and toggle next coin height
+	; coin collected: add score, play chime, and randomize next coin spawn
 	add score, 50
 	INVOKE Beep, 988, 20
 	INVOKE Beep, 1319, 25
-	mov coinCol, SCREEN_WIDTH - 15
-	xor coinRow, 7
 
-	; randomized spawning of the coin
 	mov eax, 25
 	call RandomRange
 	add eax, SCREEN_WIDTH - 20
@@ -132,9 +119,9 @@ CheckCoinCollisions:
 	call RandomRange
 	mov coinRow, FLOOR_ROW - 5
 	test eax, 1
-	jz DoneCoinSpawn
+	jz DoneCoinCollect
 	mov coinRow, FLOOR_ROW - 2
-DoneCoinSpawn:
+DoneCoinCollect:
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
