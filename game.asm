@@ -51,6 +51,12 @@ UpdateWorld PROC
     jg MoveGround
     mov flyingCol, SCREEN_WIDTH
 
+MoveWalker:
+	dec walkerCol
+	cmp walkerCol, 1
+	jg MoveGround
+	mov walkerCol, SCREEN_WIDTH
+
 MoveGround:
     ; scroll the obstacle and coin left
     dec obstacleCol
@@ -76,9 +82,16 @@ CheckCoinMove:
 
 	; reset the coin to the right side of the screen
 	mov coinCol, SCREEN_WIDTH - 15
+	xor coinRow, 7
 
 ; check for coin collisions with the player
 CheckCoinCollisions:
+	mov eax, coinCol
+	cmp eax, PLAYER_COL
+	jl CheckObstacleCollisions
+	cmp eax, PLAYER_COL + 2
+	jg CheckObstacleCollisions
+
 	mov eax, coinRow
 	cmp eax, playerRow
 	jg CheckObstacleCollisions
@@ -110,6 +123,7 @@ CheckObstacleCollisions:
 	INVOKE Beep, 180, 120
 	mov obstacleCol, SCREEN_WIDTH
 	mov flyingCol, FLY_START
+	mov walkerCol, WALKER_START
 	jmp DoneWorld
 
 ; check for collisions with flying enemies
@@ -118,16 +132,17 @@ CheckFlyingCollision:
     jb DoneWorld
     mov eax, flyingCol
     cmp eax, PLAYER_COL
-    jl DoneWorld
+    jl CheckWalkerCollision
     cmp eax, PLAYER_COL + 2
-    jg DoneWorld
+    jg CheckWalkerCollision
     cmp isCrouching, 1
-    je DoneWorld
+    je CheckWalkerCollision
     cmp playerRow, FLY_ROW
-    jl DoneWorld
+    jl CheckWalkerCollision
     sub lives, 1
-    INVOKE Beep, 180, 120
+    INVOKE Beep, 180, 40
     mov flyingCol, FLY_START
+    jmp DoneWorld
 
 DoneWorld:
 	ret
