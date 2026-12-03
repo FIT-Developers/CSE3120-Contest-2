@@ -1,180 +1,146 @@
 <div align="center">
-  <img src="ascii-title-banner.png" alt="SUPER PIXEL RUN">
+<img src="ascii-title-banner.png" alt="SUPER PIXEL RUN">
 </div>
 
 <hr>
 
 <div align="center">
-  <h3>CSE3120 — Contest 2</h3>
-  <p><strong>Developers:</strong> Michael Woodyard &amp; Kelsey Hahn</p>
+<h3>CSE3120 — Contest 2</h3>
+<p><strong>Developers:</strong> Michael Woodyard &amp; Kelsey Hahn</p>
 
-  ![Language](https://img.shields.io/badge/Language-x86_MASM-61D6D6?style=flat-square)
-  ![Library](https://img.shields.io/badge/Library-Irvine32-FFD700?style=flat-square)
-  ![Platform](https://img.shields.io/badge/Platform-Windows_Console-3B78FF?style=flat-square)
-  ![Status](https://img.shields.io/badge/Status-Feature_Complete-2EA44F?style=flat-square)
+![Language](https://img.shields.io/badge/Language-x86_MASM-61D6D6?style=flat-square)
+![Library](https://img.shields.io/badge/Library-Irvine32-FFD700?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows_Console-3B78FF?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Feature_Complete-2EA44F?style=flat-square)
 </div>
 
 <hr>
 
 ## Project Overview
 
-Super Pixel Run is a 2D auto-scrolling platformer developed in x86 Assembly (MASM), inspired by Mario and the Chrome Dinosaur game.
+Super Pixel Run is a 2D auto-scrolling console platformer developed in 32-bit x86 Assembly (MASM) with the Irvine32 library, inspired by Super Mario Bros. and the Chrome Dinosaur game.
 
-Players must jump over spikes, crouch beneath flying obstacles, and collect coins while surviving three progressively faster stages.
+Players jump over ground spikes (`/^\`), hold crouch beneath flying birds (`\v/`), stomp walker enemies (`/o\`) for bonus points and bounce height, and collect variable-height coins (`(¢)`) across procedurally randomized endless stages.
 
-The game features three lives, score tracking, animated ASCII characters, a title menu, victory and game-over screens, and replay functionality.
-The final game will use original branding and visual assets.
+After clearing each stage, players can either cash out on the victory screen or continue pushing into higher stages to beat their session high score.
 
 ## Division of Responsibilities
 
 ### Kelsey — Backend & Game Logic
 
-- Player movement and position tracking
-- Jumping and gravity
-- Collision detection
-- Level data and initialization
-- Obstacles and hazards
-- Player health and scoring
-- Level completion and progression
-- Game state management
-- Backend testing
+- Player movement, jumping physics, and gravity
+- Hold-to-crouch input handling (`GetAsyncKeyState`)
+- Collision detection (spikes, flying birds, stompable walkers, and coins)
+- Procedural obstacle and coin spawning (`RandomRange`)
+- Player health, scoring, and stage completion progression
+- Game state management and backend testing
 
 ### Michael — Frontend & Presentation
 
-- Game rendering
-- Title screen and How-To-Play menu
-- Character and environment visuals
-- Title attract-mode and player animations
-- User interface and color-coded HUD
-- Overall visual design
+- Flicker-free console frame renderer and row clearing
+- 3D ASCII title screen, console dimension check (`95x25`), and How-To-Play menu
+- Title attract-mode demo animation and 4-row colored hero sprite frames
+- Dynamic stage banners, victory/game-over screens, and high-score display
+- Color-coded HUD and stage progress bar
 
 ### Shared Responsibilities
 
 - Integration of game logic and rendering
-- Compilation and build scripts
-- Final gameplay testing
-- Documentation
-- Class demonstration
-
+- Compilation and build scripts (`build.bat`)
+- Gameplay balancing and testing
+- Documentation and class demonstration
 
 ## File Structure
 
 | File | Purpose |
 |---|---|
-| `main.asm` | Program entry point and primary game loop |
-| `game.asm` | Player mechanics and game logic |
-| `levels.asm` | Level layouts and progression |
-| `game.inc` | Shared constants and procedure declarations |
-| `renderer.asm` | Visual rendering and user interface |
-| `player_animation.asm` | 4-row colored hero sprite rendering and running/jumping animation frames |
-| `title_animation.asm` | Introduction and title animations |
-| `build.bat` | Compilation and linking script |
+| `main.asm` | Program entry point, primary game loop, input draining, and stage-clear prompts |
+| `game.asm` | Player physics, procedural world scrolling, and hazard/collectible collisions |
+| `levels.asm` | Stage initialization, completion checks, endless stage advancement, and game reset |
+| `game.inc` | Shared constants, Win32 prototypes, and `EXTERNDEF` state declarations |
+| `renderer.asm` | Console rendering, HUD/progress bar, stage banners, and victory/game-over screens |
+| `player_animation.asm` | 4-row colored hero sprite rendering (running, jumping, and crouching frames) |
+| `title_animation.asm` | Console size check, 3D ASCII banner, title demo animation, and How-To-Play screen |
+| `build.bat` | MASM assembly and Win32 console linking script |
 | `README.md` | Project documentation |
-
-The file structure may change throughout development.
 
 ## Game Architecture
 
-The backend will maintain the current game state independently of the renderer.
+The backend maintains the current game state independently of the renderer.
 
-Each iteration of the game loop will:
+Each iteration of the game loop:
 
-1. Read player input.
-2. Update player movement.
-3. Apply jumping and gravity.
-4. Check collisions and gameplay conditions.
-5. Update the game state.
-6. Render the current frame.
-7. Wait before beginning the next iteration.
-
-The renderer will display backend game data without independently calculating gameplay mechanics.
+1. Polls crouch key state and drains buffered keyboard input (`ReadKey`).
+2. Updates player vertical position, jump velocity, and gravity (`UpdatePlayer`).
+3. Scrolls hazards and coins, spawns randomized obstacles, and resolves collisions (`UpdateWorld`).
+4. Checks for game over (`lives == 0`) or stage completion (`levelProgress == LEVEL_GOAL`).
+5. Renders the current frame without modifying game state (`RenderFrame`).
+6. Waits for a steady frame delay (`45 ms`) before the next iteration.
 
 ## Development Roadmap
 
 ### Phase 1 — Core Mechanics
 
-- [ ] Establish compilation environment
-- [ ] Initialize game state
-- [ ] Implement player movement
-- [ ] Implement jumping
-- [ ] Implement gravity
-- [ ] Implement ground collision
-- [ ] Implement temporary debug rendering
-- [ ] Establish the main game loop
+- [x] Establish compilation environment (`build.bat`)
+- [x] Initialize game state
+- [x] Implement player movement
+- [x] Implement jumping and gravity
+- [x] Implement ground collision
+- [x] Establish the main game loop
 
 ### Phase 2 — Level Gameplay
 
-- [ ] Implement level layouts
-- [ ] Implement obstacles and platform collisions
-- [ ] Implement hazards
-- [ ] Implement player death and restarting
-- [ ] Implement collectibles and scoring
-- [ ] Implement level completion
-- [ ] Implement multiple levels
+- [x] Implement stage layouts and progress bar
+- [x] Implement ground spikes, flying birds, and stompable walker enemies
+- [x] Implement player health, lives, and stage-clear continue/cash-out flow
+- [x] Implement variable-height collectibles and scoring (`+10` spike, `+30` stomp, `+50` coin)
+- [x] Implement endless procedural stage progression
 
 ### Phase 3 — Visuals & Integration
 
-- [ ] Create title screen
-- [ ] Create game renderer
-- [ ] Integrate backend and frontend
-- [ ] Display player health and score
-- [ ] Implement visual animations
-- [ ] Test complete gameplay
+- [x] Create 3D ASCII title screen and attract-mode demo
+- [x] Create flicker-free game renderer
+- [x] Integrate backend and frontend modules
+- [x] Display color-coded HUD, progress bar, and session high score
+- [x] Implement animated running, jumping, and crouching hero sprites
+- [x] Test complete gameplay
 
-### Optional Features
+### Optional Features Implemented
 
-These features may be implemented if time permits after the core game is functional.
-
-- [ ] Moving enemies
-- [ ] World map and level selection
-- [ ] Procedurally generated levels
-- [ ] Power-ups
-- [ ] Final boss encounter
+- [x] Moving and stompable enemies (`/o\` walkers and `\v/` birds in Stage 2+)
+- [x] Procedurally randomized spawn spacing and coin heights
 
 ## Controls
 
 | Input | Action |
 |---|---|
-| Space / Up Arrow | Jump |
-| Down Arrow | Toggle crouching |
-| R | Replay after victory or defeat |
-| Esc | Exit game |
-| 1 / 2 / 3 | Navigate the main menu |
+| `Space` / `Up Arrow` | Jump |
+| `Down Arrow` (Hold) | Crouch beneath flying birds |
+| `C` | Continue to next stage on Stage Cleared screen |
+| `S` | Stop & claim victory on Stage Cleared screen |
+| `R` | Replay after victory or game over |
+| `Esc` | Exit game |
+| `1` / `2` / `3` | Navigate the main menu |
 
 ## Development Guidelines
 
 To comply with the Contest 2 grading requirements:
 
-- Each commit should contain no more than 20 changed lines.
-- Commit messages should clearly describe the changes made.
-- Code should compile successfully before each commit.
-- Procedures and non-obvious logic should be documented.
-- Backend and frontend changes should remain modular where possible.
-- Shared variables and procedure interfaces should be coordinated between developers.
+- Each commit contains no more than 20 changed lines.
+- Commit messages clearly describe the changes made.
+- Code compiles cleanly before each commit.
+- Procedures and non-obvious logic are documented.
+- Backend and frontend changes remain modular across separate `.asm` files.
 
 ## Compilation & Execution
 
 Requirements:
 - Windows
 - Microsoft Macro Assembler (32-bit MASM)
-- Irvine32 library installed in C:\Irvine
+- Irvine32 library installed in `C:\Irvine`
 - Visual Studio x86 Native Tools Command Prompt
 
-Open the x86 Native Tools Command Prompt and navigate to the repository.
-
+Open the x86 Native Tools Command Prompt and navigate to the repository:
 ```cmd
 build.bat
 main.exe
-```
-
-The console must be at least 95 columns wide.
-
-## Current Status
-
-Feature complete. The game supports three stages, jumping, crouching, ground and flying hazards, scoring, and replayability.
-
-Final integration testing is underway.
-
-## Disclaimer
-
-This is an independent educational project created for CSE3120. It is not affiliated with or endorsed by Nintendo. The current working title is temporary.
