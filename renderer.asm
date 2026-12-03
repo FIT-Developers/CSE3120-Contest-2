@@ -241,10 +241,11 @@ ShowGameOver PROC
     call SetTextColor
     mov edx, OFFSET finalScoreLabel
     call WriteString
+	mov eax, score
+	call WriteDec
 
 	; update and display the best score
 	call Crlf
-	mov eax, score
 	cmp eax, highScore
 	jbe ShowBestLine
 	mov highScore, eax
@@ -261,6 +262,7 @@ ShowBestLine:
 	call WriteString
 	mov eax, highScore
 	call WriteDec
+	call Crlf
 
 	; show the final level reached in lightCyan
 	mov eax, lightCyan + (black * 16)
@@ -269,6 +271,7 @@ ShowBestLine:
     call WriteString
     mov eax, currentLevel
     call WriteDec
+	call Crlf
 
 	; reset the text color to lightGray and wait for user input
 	mov eax, lightGray + (black * 16)
@@ -276,24 +279,29 @@ ShowBestLine:
 
     ret
 ShowGameOver ENDP
+
 ShowVictory PROC
-    call Clrscr
+	call Clrscr
 
-	; show the victory message in lightGreen
-	mov eax, lightGreen + (black * 16)
-	call SetTextColor
-    mov edx, OFFSET victoryMsg
-    call WriteString
-    call Crlf
-    call Crlf
-
-	; show the final score in yellow
+    ; show the final score in yellow
 	mov eax, yellow + (black * 16)
 	call SetTextColor
-    mov edx, OFFSET finalScoreLabel
-    call WriteString
-    mov eax, score
-    call WriteDec
+	mov edx, OFFSET finalScoreLabel
+	call WriteString
+	mov eax, score
+	call WriteDec
+
+	; update and display the best score in lightGreen
+	call Crlf
+	mov eax, score
+	cmp eax, highScore
+	jbe ShowVictoryBest
+	mov highScore, eax
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET newBestMsg
+	call WriteString
+	call Crlf
 
 	; show the final level reached in lightCyan
 	mov eax, lightCyan + (black * 16)
