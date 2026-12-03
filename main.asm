@@ -87,11 +87,10 @@ NoKey:
     cmp lives, 0
     je GameOver
 
-    ; Check level completion and advance if necessary
+    ; check level completion and ask whether to continue or cash out
     call CheckLevelComplete
     cmp gameState, STATE_WIN
-    jne DrawFrame
-    call AdvanceLevel
+    je StageCleared
 
 DrawFrame:
     ; render the current frame
@@ -104,12 +103,23 @@ DrawFrame:
 	; loop back to the game loop
 	jmp GameLoop
 
-GameVictory:
+StageCleared:
     INVOKE Beep, 523, 80
     INVOKE Beep, 659, 80
     INVOKE Beep, 784, 150
     call ShowVictory
-    jmp EndPrompt
+
+ReadStageChoice:
+    call ReadChar
+    cmp al, 27
+    je QuitGame
+    or al, 20h
+    cmp al, 's'
+    je EndPrompt
+    cmp al, 'c'
+    jne ReadStageChoice
+    call AdvanceLevel
+    jmp GameLoop
 
 GameOver:
     mov gameState, STATE_OVER

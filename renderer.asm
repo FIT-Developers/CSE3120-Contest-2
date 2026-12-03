@@ -38,6 +38,8 @@ INCLUDE game.inc
 	stageEndBanner  BYTE "========== STAGE ", 0
 	stageEndSuffix  BYTE ": ENDLESS RUN! ==========", 0
 
+	continueMsg BYTE 0Dh, 0Ah, 0Dh, 0Ah, "[C] Continue to Next Stage    [S] Stop & Claim Victory", 0
+
 .code
 
 ; render the game frame
@@ -347,6 +349,12 @@ ShowVictoryBest:
 	call WriteString
 	mov eax, currentLevel
 	call WriteDec
+
+	; ask the user if they want to continue
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET continueMsg
+	call WriteString
 
 	; reset the text color to lightGray and wait for user input
 	mov eax, lightGray + (black * 16)

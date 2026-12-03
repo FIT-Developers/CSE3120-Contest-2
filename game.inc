@@ -49,10 +49,6 @@ EXTERNDEF obstacleCol:SDWORD,
           walkerCol:SDWORD,
           levelProgress:DWORD
 
-; -- Flying enemy state variables
-EXTERNDEF flyingCol:SDWORD
-
-
 ; -- Functions
 ; rendering and game loop functions
 RenderFrame PROTO
