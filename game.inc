@@ -15,6 +15,9 @@ TOTAL_LEVELS EQU 3
 FLY_ROW      EQU FLOOR_ROW - 3
 FLY_START    EQU SCREEN_WIDTH - 30
 
+; -- win32 console audio
+Beep PROTO dwFreq:DWORD, dwDuration:DWORD
+
 ; -- Game states
 STATE_TITLE EQU 0
 STATE_MAP   EQU 1
@@ -28,6 +31,7 @@ STATE_EXIT  EQU 5
 EXTERNDEF gameState:    DWORD,
 		  currentLevel: DWORD,
 		  score:        DWORD,
+		  highScore:    DWORD,
 		  lives:        DWORD
 
 ; -- Hero state variables
@@ -40,6 +44,8 @@ EXTERNDEF playerRow:    SDWORD,
 EXTERNDEF obstacleCol:SDWORD,
           coinCol:SDWORD,
 		  levelProgress:DWORD
+
+; -- Flying enemy state variables
 EXTERNDEF flyingCol:SDWORD
 
 
@@ -64,6 +70,10 @@ InitLevel PROTO
 
 CheckLevelComplete PROTO
 AdvanceLevel PROTO
+
+; show the stage banner
+ShowStageBanner PROTO
+
 ShowGameOver PROTO
 ShowVictory PROTO
 ResetGame PROTO
