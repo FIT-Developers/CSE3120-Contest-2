@@ -283,6 +283,14 @@ ShowGameOver ENDP
 ShowVictory PROC
 	call Clrscr
 
+	; show the victory message in lightGreen
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET victoryMsg
+	call WriteString
+	call Crlf
+	call Crlf
+
     ; show the final score in yellow
 	mov eax, yellow + (black * 16)
 	call SetTextColor
@@ -303,10 +311,18 @@ ShowVictory PROC
 	call WriteString
 	call Crlf
 
+ShowVictoryBest:
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET bestScoreLabel
+	call WriteString
+	mov eax, highScore
+	call WriteDec
+	call Crlf
+
 	; show the final level reached in lightCyan
 	mov eax, lightCyan + (black * 16)
 	call SetTextColor
-	call Crlf
 	mov edx, OFFSET finalLevelLabel
 	call WriteString
 	mov eax, currentLevel
