@@ -79,22 +79,19 @@ CheckCoinMove:
 
 ; check for coin collisions with the player
 CheckCoinCollisions:
-	; check 3 column hitbox window (PLAYER_COL .. PLAYER_COL + 2)
-	mov eax, coinCol
-	cmp eax, PLAYER_COL
+	mov eax, coinRow
+	cmp eax, playerRow
+	jg CheckObstacleCollisions
+	add eax, 3
+	cmp eax, playerRow
 	jl CheckObstacleCollisions
-	cmp eax, PLAYER_COL + 2
-	jg CheckObstacleCollisions
 
-	; if the player is not jumping high enough, skip
-	cmp playerRow, FLOOR_ROW - 3
-	jg CheckObstacleCollisions
-
-	; coin collected: add score, play chime, and reset coin
+	; coin collected: add score, play chime, and toggle next coin height
 	add score, 50
-	INVOKE Beep, 988, 45
-	INVOKE Beep, 1319, 65
+	INVOKE Beep, 988, 20
+	INVOKE Beep, 1319, 25
 	mov coinCol, SCREEN_WIDTH - 15
+	xor coinRow, 7
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
