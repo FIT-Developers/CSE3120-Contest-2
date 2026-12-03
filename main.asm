@@ -43,42 +43,35 @@ main PROC
 
 ; loop to handle game states
 GameLoop:
-	; ReadKey and Delay is from the book
-	; check the current game state and call the correct procedure
-	call ReadKey
+    ; hold to crouch using key state
+	mov isCrouching, 0
+	cmp isJumping, 1
+	je CheckKeys
+	INVOKE GetAsyncKeyState, 28h
+	test ax, 8000h
+	jz CheckKeys
+	mov isCrouching, 1
 
-	; check for the escape key to exit the game
+; emtpies the buffered keys so jump/exit doesnt lag
+CheckKeys:
+    call ReadKey
 	jz NoKey
 
-	; check for the spacebar to jump
 	cmp al, 27
 	je QuitGame
+	cmp al, ' '
+	je TryJump
+	cmp ah, 48h
+	jne CheckKeys
 
-    ; Check for crouching or jumping
-    cmp ah, 50h
-    je ToggleCrouch
-    cmp al, ' '
-    je TryJump
-    cmp ah, 48h
-    jne NoKey
-
-    TryJump:
-    cmp isJumping, 0
-
-	; dont allow another jump
-	jne NoKey
-
-	; set the jump state and velocity
+TryJump:
+	cmp isJumping, 0
+	jne CheckKeys
 	mov isJumping, 1
 	mov jumpVelocity, JUMP_FORCE
-    mov isCrouching, 0
-    INVOKE Beep, 440, 40
-    jmp NoKey
-
-ToggleCrouch:
-    cmp isJumping, 1
-    je NoKey
-    xor isCrouching, 1
+	mov isCrouching, 0
+	INVOKE Beep, 520, 15
+	jmp CheckKeys
 
 ; when no key is pressed, continue the game
 NoKey:

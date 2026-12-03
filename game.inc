@@ -17,6 +17,7 @@ FLY_START    EQU SCREEN_WIDTH - 30
 
 ; -- win32 console audio
 Beep PROTO dwFreq:DWORD, dwDuration:DWORD
+GetAsyncKeyState PROTO vKeyDWORD
 
 ; -- Game states
 STATE_TITLE EQU 0
