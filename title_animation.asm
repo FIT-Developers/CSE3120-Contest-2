@@ -4,10 +4,6 @@
 INCLUDE Irvine32.inc
 INCLUDE game.inc
 
-; win32 API for console audio (same prototype i used in contest 1)
-Beep PROTO dwFreq: DWORD,
-     dwDuration:   DWORD
-
 .data
 	; 3D ascii banner
 	titleBanner BYTE 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah, 0Dh, 0Ah ; 5 blank lines for spacing so the hero can run across the screen

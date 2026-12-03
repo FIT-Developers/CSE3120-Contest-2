@@ -142,6 +142,28 @@ SetHUDColor:
 	mov eax, currentLevel
 	call WriteDec
 
+	; stage progress bar [#####]
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET progOpen
+	call WriteString
+	mov ecx, LEVEL_GOAL
+	mov ebx, 0
+
+; -- progress bar loop
+DrawProgLoop:
+	mov al, '#'
+	cmp ebx, levelProgress
+	jb PrintProgChar
+	mov al, '-'
+
+PrintProgChar:
+	call WriteChar
+	inc ebx
+	loop DrawProgLoop
+	mov edx, OFFSET progClose
+	call WriteString
+
 	; -- draw obstacles and coins
 
 	; draw ground spike hazard in lightRed at (obstacleCol, FLOOR_ROW)
@@ -171,28 +193,6 @@ SetHUDColor:
     mov edx, OFFSET flyingStr
     call WriteString
 
-	; stage progress bar [#####]
-	mov eax, lightGreen + (black * 16)
-	call SetTextColor
-	mov edx, OFFSET progOpen
-	call WriteString
-	mov ecx, LEVEL_GOAL
-	mov ebx, 0
-
-; -- progress bar loop
-DrawProgLoop:
-	mov al, '#'
-	cmp ebx, levelProgress
-	jb PrintProgChar
-	mov al, '-'
-
-PrintProgChar:
-	call WriteChar
-	inc ebx
-	loop DrawProgLoop
-	mov edx, OFFSET progClose
-	call WriteString
-
 DrawHero:
 	call DrawPlayer
 
@@ -216,6 +216,12 @@ ShowStageBanner PROC
 
 ; prints the stage message with two beeps
 PrintStageMsg:
+	call WriteString
+	INVOKE Beep, 587, 80
+	INVOKE Beep, 784, 120
+	mov eax, 1000
+	call Delay
+	ret
 
 ShowStageBanner ENDP
 
@@ -235,9 +241,26 @@ ShowGameOver PROC
     call SetTextColor
     mov edx, OFFSET finalScoreLabel
     call WriteString
-    mov eax, score
-    call WriteDec
-    call Crlf
+
+	; update and display the best score
+	call Crlf
+	mov eax, score
+	cmp eax, highScore
+	jbe ShowBestLine
+	mov highScore, eax
+	mov eax, lightGreen + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET newBestMsg
+	call WriteString
+	call Crlf
+
+ShowBestLine:
+	mov eax, lightCyan + (black * 16)
+	call SetTextColor
+	mov edx, OFFSET bestScoreLabel
+	call WriteString
+	mov eax, highScore
+	call WriteDec
 
 	; show the final level reached in lightCyan
 	mov eax, lightCyan + (black * 16)
