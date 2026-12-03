@@ -97,18 +97,8 @@ DrawFrame:
     ; render the current frame
     call RenderFrame
 	
-	; Increase game speed as the level increases
-    mov eax, currentLevel
-    dec eax
-    imul eax, 8
-    mov ebx, 50
-    sub ebx, eax
-    cmp ebx, 15
-    jge ApplyDelay
-    mov ebx, 15
-
-ApplyDelay:
-    mov eax, ebx
+	; keep a steady, playable frame rate across all stages
+    mov eax, 45
     call Delay
 
 	; loop back to the game loop

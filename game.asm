@@ -54,7 +54,10 @@ MoveWalker:
 	dec walkerCol
 	cmp walkerCol, 1
 	jg MoveGround
-	mov walkerCol, SCREEN_WIDTH - 20
+	mov eax, 20
+	call RandomRange
+	add eax, SCREEN_WIDTH + 5
+	mov walkerCol, eax
 
 MoveGround:
     ; scroll the obstacle left

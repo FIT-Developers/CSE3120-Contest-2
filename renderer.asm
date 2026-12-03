@@ -70,9 +70,9 @@ RenderFrame PROC
 	mov edx, OFFSET clearLine
 	call WriteString
 
-	; erase the player's full vertical jump range
-	mov ecx, 14
-	mov bl, FLOOR_ROW - 13
+	; erase the player's full vertical jump and bounce range (rows 2 thru FLOOR_ROW)
+	mov ecx, FLOOR_ROW - 1
+	mov bl, 2
 
 ; loop to erase the player's column
 ErasePlayerLoop:
