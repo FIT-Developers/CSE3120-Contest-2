@@ -26,18 +26,19 @@ INCLUDE game.inc
 	invalidMenu BYTE 0Dh, 0Ah, "                     Invalid choice! Press 1, 2, or 3.", 0
 
 	; ascii banner for the how-to-play screen
-howToPlay BYTE " ===== HOW TO PLAY: SUPER PIXEL RUN =====", 0Dh, 0Ah, 0Dh, 0Ah
-          BYTE "   CONTROLS:", 0Dh, 0Ah
-          BYTE "     SPACE / UP : Jump", 0Dh, 0Ah
-          BYTE "     DOWN       : Toggle crouching", 0Dh, 0Ah
-          BYTE "     ESC        : Exit game", 0Dh, 0Ah
-          BYTE "     R          : Replay after game ends", 0Dh, 0Ah, 0Dh, 0Ah
-          BYTE "   SCORING AND HAZARDS:", 0Dh, 0Ah
-          BYTE "     Coins: +50 points", 0Dh, 0Ah
-          BYTE "     Spikes: Jump over them for +10 points", 0Dh, 0Ah
-          BYTE "     Birds: Crouch or jump above them", 0Dh, 0Ah
-          BYTE "   Pass 5 spikes per stage. Complete 3 stages to win!", 0Dh, 0Ah
-          BYTE "   Press any key to return to the Main Menu...", 0
+	howToPlay BYTE " ===== HOW TO PLAY: SUPER PIXEL RUN =====", 0Dh, 0Ah, 0Dh, 0Ah
+			  BYTE "   CONTROLS:", 0Dh, 0Ah
+			  BYTE "     SPACE / UP : Jump", 0Dh, 0Ah
+			  BYTE "     DOWN       : Hold to crouch", 0Dh, 0Ah
+			  BYTE "     ESC        : Exit game", 0Dh, 0Ah
+			  BYTE "     R          : Replay after game ends", 0Dh, 0Ah, 0Dh, 0Ah
+			  BYTE "   SCORING AND HAZARDS:", 0Dh, 0Ah
+			  BYTE "     Coins   (", 09Bh, ") : +50 points", 0Dh, 0Ah
+			  BYTE "     Spikes  (/^\): Jump over for +10 points", 0Dh, 0Ah
+			  BYTE "     Walkers (/o\): Jump on top to stomp for +30 points (Stage 2+)", 0Dh, 0Ah
+			  BYTE "     Birds   (\v/): Hold DOWN to crouch or jump above (Stage 2+)", 0Dh, 0Ah, 0Dh, 0Ah
+			  BYTE "   Pass 5 spikes per stage. Complete 3 stages to win!", 0Dh, 0Ah
+			  BYTE "   Press any key to return to the Main Menu...", 0
 		  
 	; warning message for console window size
 	sizeWarnMsg BYTE " [!] Console window is too narrow for the 3D banner!", 0Dh, 0Ah
