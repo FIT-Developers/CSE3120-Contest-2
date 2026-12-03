@@ -144,3 +144,5 @@ Open the x86 Native Tools Command Prompt and navigate to the repository:
 ```cmd
 build.bat
 main.exe
+```
+The console window must be at least 95 columns wide by 25 rows tall.
