@@ -98,37 +98,39 @@ CheckCoinCollisions:
 
 ; check for collisions with obstacles
 CheckObstacleCollisions:
-
-	; check if the obstacle collided with the player and update the score
 	mov eax, obstacleCol
 	cmp eax, PLAYER_COL
+	jl CheckFlyingCollision
+	cmp eax, PLAYER_COL + 2
+	jg CheckFlyingCollision
 
-	; if the obstacle is not in the same column as the player then skip checking the collision
-	jne CheckFlyingCollision
-
-	; if the player jumped above the obstacle, skip checking the collision
+	; if the player jumped above the obstacle, skip
 	cmp playerRow, FLOOR_ROW - 2
 	jl CheckFlyingCollision
 
-	; if the obstacle collided with the player, subtract from lives and reset the obstacle
+	; hit spike: lose a life, play low buzz, and reset hazards
 	sub lives, 1
-
-	; reset the obstacle to the right side of the screen
+	INVOKE Beep, 180, 120
 	mov obstacleCol, SCREEN_WIDTH
 	mov flyingCol, FLY_START
 	jmp DoneWorld
 
+; check for collisions with flying enemies
 CheckFlyingCollision:
-    cmp currentLevel, 2
+	cmp currentLevel, 2
     jb DoneWorld
     mov eax, flyingCol
     cmp eax, PLAYER_COL
-    jne DoneWorld
+    jl DoneWorld
+    cmp eax, PLAYER_COL + 2
+    jg DoneWorld
     cmp isCrouching, 1
     je DoneWorld
     cmp playerRow, FLY_ROW
     jl DoneWorld
     sub lives, 1
+    INVOKE Beep, 180, 120
+    mov flyingCol, FLY_START
 
 DoneWorld:
 	ret
