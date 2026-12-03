@@ -32,6 +32,8 @@ AdvanceLevel PROC
     jae FinalVictory
     inc currentLevel
     call InitLevel
+    call ShowStageBanner
+    call Clrscr
     mov gameState, STATE_PLAY
 FinalVictory:
     ret

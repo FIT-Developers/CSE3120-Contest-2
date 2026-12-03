@@ -13,6 +13,7 @@ INCLUDE game.inc
 	gameState     DWORD STATE_TITLE
 	currentLevel  DWORD 1
 	score         DWORD 0
+    highScore     DWORD 0
 	lives         DWORD 3
 
 	playerRow     SDWORD FLOOR_ROW
@@ -71,6 +72,7 @@ GameLoop:
 	mov isJumping, 1
 	mov jumpVelocity, JUMP_FORCE
     mov isCrouching, 0
+    INVOKE Beep, 440, 40
     jmp NoKey
 
 ToggleCrouch:
@@ -115,11 +117,17 @@ DrawFrame:
 	jmp GameLoop
 
 GameVictory:
+    INVOKE Beep, 523, 80
+    INVOKE Beep, 659, 80
+    INVOKE Beep, 784, 150
     call ShowVictory
     jmp EndPrompt
 
 GameOver:
     mov gameState, STATE_OVER
+    INVOKE Beep, 330, 100
+    INVOKE Beep, 262, 100
+    INVOKE Beep, 196, 180
     call ShowGameOver
     jmp EndPrompt
 
