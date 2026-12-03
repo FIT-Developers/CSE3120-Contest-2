@@ -185,12 +185,25 @@ PrintProgChar:
 	call WriteString
     cmp currentLevel, 2
     jb DrawHero
+
+	; draw the flying enemy
+	cmp currentLevel, 2
+    jb DrawHero
     mov eax, lightMagenta + (black * 16)
     call SetTextColor
     mov dl, BYTE PTR flyingCol
     mov dh, FLY_ROW
     call Gotoxy
     mov edx, OFFSET flyingStr
+    call WriteString
+
+    ; draw stompable walker enemy in brown on FLOOR_ROW
+    mov eax, brown + (black * 16)
+    call SetTextColor
+    mov dl, BYTE PTR walkerCol
+    mov dh, FLOOR_ROW
+    call Gotoxy
+    mov edx, OFFSET walkerStr
     call WriteString
 
 DrawHero:
